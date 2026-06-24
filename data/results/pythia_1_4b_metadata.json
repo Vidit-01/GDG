@@ -1,0 +1,19 @@
+{
+  "model_key": "pythia_1_4b",
+  "model_label": "Pythia-1.4B",
+  "hf_id": "EleutherAI/pythia-1.4b",
+  "role": "intermediate dense bridge",
+  "token_budget": 250000,
+  "seq_len": 512,
+  "batch_size": 2,
+  "tokens_observed_per_layer": 247296,
+  "num_layers": 24,
+  "hidden_size": 2048,
+  "dtype": "torch.bfloat16",
+  "cov_dtype": "torch.float32",
+  "device": "cuda",
+  "runtime_sec": 74.74555039405823,
+  "dataset_name": "Salesforce/wikitext",
+  "dataset_config": "wikitext-103-v1",
+  "dataset_split": "validation"
+}

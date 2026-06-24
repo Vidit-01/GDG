@@ -1,0 +1,86 @@
+\relax 
+\citation{vaswani2017attention}
+\citation{olsson2022induction,conmy2023automated}
+\citation{mu2017allbut}
+\citation{ethayarajh2019contextual}
+\citation{li2020sentence,su2021whitening}
+\citation{garrido2022rankme}
+\citation{ba2016layer}
+\citation{xiong2020layernorm}
+\citation{zhang2019rmsnorm}
+\citation{hernandez2021lowdimensional}
+\citation{elhage2022superposition,cunningham2023sparse}
+\citation{geva2020keyvalue,geva2022concepts}
+\citation{biderman2023pythia}
+\citation{qwen2024qwen25}
+\citation{jiang2024mixtral}
+\citation{shazeer2017moe,fedus2021switch}
+\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {II}Literature Survey}{1}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {III}Experimental Methodology}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Models}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}Dataset and Tokenization}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Residual-Stream Geometry Analysis}{2}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Model suite used in the residual-geometry analysis.}}{2}{}\protected@file@percent }
+\newlabel{tab:model_suite}{{I}{2}{}{table.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Summary of diagnostic analyses.}}{2}{}\protected@file@percent }
+\newlabel{tab:diagnostics}{{II}{2}{}{table.2}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-C}1}Geometry Metrics}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}Diagnostic Analyses}{2}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Normalization-ablation views.}}{3}{}\protected@file@percent }
+\newlabel{tab:normalization_ablation}{{III}{3}{}{table.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Minimum normalized participation-ratio dimension across models.}}{3}{}\protected@file@percent }
+\newlabel{tab:rank_hotspots}{{IV}{3}{}{table.4}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-D}1}Normalization Ablations}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-D}2}RMSNorm-Cycle Diagnostic}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-D}3}Mixture-of-Experts Routing}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Results}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Depth Dependence of Residual Effective Dimension}{3}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {V}{\ignorespaces Layers satisfying the near-rank-1 raw residual criterion.}}{3}{}\protected@file@percent }
+\newlabel{tab:rank1_plateaus}{{V}{3}{}{table.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VI}{\ignorespaces Representative raw top-PC alignment patterns.}}{3}{}\protected@file@percent }
+\newlabel{tab:alignment}{{VI}{3}{}{table.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Sustained Low-Dimensional Regimes in Qwen and Mixtral}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Cross-Layer Alignment of Dominant Principal Components}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-D}}Comparison of Raw and Normalized Residual Geometry}{3}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Residual geometry across the full model suite. The figure combines layerwise effective dimension, raw top-PC dominance, near-rank-1 intervals under the criterion in Table~\ref {tab:rank1_plateaus}, and model-level summary statistics.}}{4}{}\protected@file@percent }
+\newlabel{fig:depth_summary}{{1}{4}{}{figure.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VII}{\ignorespaces RMSNorm compression of the raw top-PC direction compared with random directions.}}{4}{}\protected@file@percent }
+\newlabel{tab:rmsnorm_compression}{{VII}{4}{}{table.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-E}}Block-Stage Evolution Under RMSNorm}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-F}}Block-Stage Localization of Low-Dimensional Onset}{4}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Normalization-ablation summary across models and variants. Raw Qwen2.5 and Mixtral residual streams have very low effective dimension and near-unit top-1 share, but token-wise normalization and PC removal recover higher-dimensional views. Pythia provides a contrast case without the same sustained low-dimensional raw regime.}}{5}{}\protected@file@percent }
+\newlabel{fig:normalization_summary}{{2}{5}{}{figure.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces RMSNorm mechanism summary. The top-PC direction is compressed more strongly than random directions, and stage-wise measurements show reduced variance along the same direction after RMSNorm with increased variance share at the block output.}}{5}{}\protected@file@percent }
+\newlabel{fig:rmsnorm_mechanism}{{3}{5}{}{figure.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-G}}Controls and Scope}{5}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {VIII}{\ignorespaces Variance share along the raw-input top principal component across block stages.}}{6}{}\protected@file@percent }
+\newlabel{tab:rmsnorm_cycle}{{VIII}{6}{}{table.8}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {IX}{\ignorespaces Block-localization diagnostics around onset.}}{6}{}\protected@file@percent }
+\newlabel{tab:block_localization}{{IX}{6}{}{table.9}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {V}Discussion}{6}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Limitations}{6}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VII}Conclusion}{6}{}\protected@file@percent }
+\bibcite{vaswani2017attention}{1}
+\bibcite{olsson2022induction}{2}
+\bibcite{conmy2023automated}{3}
+\bibcite{mu2017allbut}{4}
+\bibcite{ethayarajh2019contextual}{5}
+\bibcite{li2020sentence}{6}
+\bibcite{su2021whitening}{7}
+\bibcite{garrido2022rankme}{8}
+\bibcite{ba2016layer}{9}
+\bibcite{xiong2020layernorm}{10}
+\bibcite{zhang2019rmsnorm}{11}
+\bibcite{hernandez2021lowdimensional}{12}
+\bibcite{elhage2022superposition}{13}
+\bibcite{cunningham2023sparse}{14}
+\bibcite{geva2020keyvalue}{15}
+\bibcite{geva2022concepts}{16}
+\bibcite{biderman2023pythia}{17}
+\bibcite{qwen2024qwen25}{18}
+\bibcite{jiang2024mixtral}{19}
+\bibcite{shazeer2017moe}{20}
+\bibcite{fedus2021switch}{21}
+\@writefile{toc}{\contentsline {section}{References}{7}{}\protected@file@percent }
+\gdef \@abspage@last{7}

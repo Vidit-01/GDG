@@ -1,0 +1,150 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{vaswani2017attention}
+\citation{shai2024belief}
+\citation{lawson2024mlsae}
+\citation{fernando2026dynamics}
+\citation{olsson2022induction}
+\citation{conmy2023automated}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\citation{mu2017allbut}
+\citation{ethayarajh2019contextual}
+\citation{li2020sentence}
+\citation{su2021whitening}
+\citation{park2024geometry}
+\citation{lee2025sharedgeometry}
+\citation{skean2025layer}
+\citation{viswanathan2025geometrytokens}
+\citation{ruppik2025lessismore}
+\citation{kataiwa2025intrinsic}
+\citation{he2024llamascope}
+\citation{lan2024universal}
+\citation{marks2024sparsefeaturecircuits}
+\citation{balagansky2024mechanistic}
+\citation{rai2024practical}
+\citation{ren2024semantic}
+\citation{singh2024induction}
+\citation{haklay2025positionaware}
+\citation{rai2026dcd}
+\citation{ba2016layer}
+\citation{xiong2020layernorm}
+\citation{zhang2019rmsnorm}
+\citation{chen2026postln}
+\citation{qiu2026outlier}
+\citation{roh2026anisotropy}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{2}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Residual stream geometry and mechanistic structure.}{2}{section*.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Representation geometry, anisotropy, and dimensional diagnostics.}{2}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{A bridge from covariance PCs to interpretable features.}{2}{section*.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Mechanistic interpretability after induction heads.}{2}{section*.4}\protected@file@percent }
+\citation{biderman2023pythia}
+\citation{qwen2024qwen25}
+\citation{jiang2024mixtral}
+\citation{cai2024moesurvey}
+\citation{dai2024deepseekmoe}
+\citation{herbst2026expert}
+\citation{wang2026myth}
+\citation{chaudhari2026crosscoders}
+\@writefile{toc}{\contentsline {paragraph}{Normalization, RMSNorm, and residual outliers.}{3}{section*.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{MoE routing, Mixtral, and geometry.}{3}{section*.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Experimental Methodology}{3}{section.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Measurement pipeline for residual-stream geometry analysis.}}{3}{figure.caption.7}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:pipeline}{{1}{3}{Measurement pipeline for residual-stream geometry analysis}{figure.caption.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Models}{3}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Dataset and Tokenization}{3}{subsection.3.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Model suite used in the residual-geometry analysis.}}{4}{table.caption.8}\protected@file@percent }
+\newlabel{tab:model_suite}{{1}{4}{Model suite used in the residual-geometry analysis}{table.caption.8}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Main residual-stream sampling protocol. Sequence length is 512 for all rows.}}{4}{table.caption.9}\protected@file@percent }
+\newlabel{tab:sampling_protocol}{{2}{4}{Main residual-stream sampling protocol. Sequence length is 512 for all rows}{table.caption.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Residual-Stream Geometry Analysis}{4}{subsection.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.3.1}Geometry Metrics}{4}{subsubsection.3.3.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces  Block-stage diagnostic pipeline. Activations are collected at the residual input, RMSNorm-normalized input, attention output, post-attention normalization, MLP output, and final block output. The same spectral metrics are computed at each stage to compare how low-dimensional residual geometry varies across the block. }}{5}{figure.caption.10}\protected@file@percent }
+\newlabel{fig:block_stage_pipeline}{{2}{5}{Block-stage diagnostic pipeline. Activations are collected at the residual input, RMSNorm-normalized input, attention output, post-attention normalization, MLP output, and final block output. The same spectral metrics are computed at each stage to compare how low-dimensional residual geometry varies across the block}{figure.caption.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Diagnostic Analyses}{5}{subsection.3.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Summary of diagnostic analyses.}}{5}{table.caption.11}\protected@file@percent }
+\newlabel{tab:diagnostics}{{3}{5}{Summary of diagnostic analyses}{table.caption.11}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.4.1}Normalization Ablations}{5}{subsubsection.3.4.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Normalization-ablation views.}}{6}{table.caption.12}\protected@file@percent }
+\newlabel{tab:normalization_ablation}{{4}{6}{Normalization-ablation views}{table.caption.12}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.4.2}RMSNorm-Cycle Diagnostic}{6}{subsubsection.3.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.4.3}Mixture-of-Experts Routing}{6}{subsubsection.3.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Results}{6}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Depth Dependence of Residual Effective Dimension}{6}{subsection.4.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Minimum normalized participation-ratio dimension across models.}}{6}{table.caption.13}\protected@file@percent }
+\newlabel{tab:rank_hotspots}{{5}{6}{Minimum normalized participation-ratio dimension across models}{table.caption.13}{}}
+\newlabel{fig:depth}{{3a}{7}{Layerwise effective dimension ($D_{PR}/d$) across depth}{figure.caption.14}{}}
+\newlabel{sub@fig:depth}{{a}{7}{Layerwise effective dimension ($D_{PR}/d$) across depth}{figure.caption.14}{}}
+\newlabel{fig:norm}{{3b}{7}{Mean effective dimension and subspace novelty across models}{figure.caption.14}{}}
+\newlabel{sub@fig:norm}{{b}{7}{Mean effective dimension and subspace novelty across models}{figure.caption.14}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Residual-stream geometry across the evaluated model suite.}}{7}{figure.caption.14}\protected@file@percent }
+\newlabel{fig:depth_summary}{{3}{7}{Residual-stream geometry across the evaluated model suite}{figure.caption.14}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Sustained Low-Dimensional Regimes in Qwen and Mixtral}{7}{subsection.4.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Near-rank-1 intervals and representative raw top-PC alignment patterns.}}{7}{table.caption.15}\protected@file@percent }
+\newlabel{tab:rank1_alignment}{{6}{7}{Near-rank-1 intervals and representative raw top-PC alignment patterns}{table.caption.15}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Cross-Layer Alignment of Dominant Principal Components}{7}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Comparison of Raw and Normalized Residual Geometry}{7}{subsection.4.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Normalization-ablation summary across models and variants. Raw Qwen2.5 and Mixtral residual streams have very low effective dimension and near-unit top-1 share, but token-wise normalization and PC removal recover higher-dimensional views. Pythia provides a contrast case without the same sustained low-dimensional raw regime.}}{8}{figure.caption.16}\protected@file@percent }
+\newlabel{fig:normalization_summary}{{4}{8}{Normalization-ablation summary across models and variants. Raw Qwen2.5 and Mixtral residual streams have very low effective dimension and near-unit top-1 share, but token-wise normalization and PC removal recover higher-dimensional views. Pythia provides a contrast case without the same sustained low-dimensional raw regime}{figure.caption.16}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces RMSNorm compression of the raw top-PC direction compared with random directions.}}{8}{table.caption.17}\protected@file@percent }
+\newlabel{tab:rmsnorm_compression}{{7}{8}{RMSNorm compression of the raw top-PC direction compared with random directions}{table.caption.17}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Block-Stage Evolution Under RMSNorm}{8}{subsection.4.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}Block-Stage Localization of Low-Dimensional Onset}{8}{subsection.4.6}\protected@file@percent }
+\newlabel{fig:compression}{{5a}{9}{RMSNorm compression rate for the raw top-PC direction}{figure.caption.18}{}}
+\newlabel{sub@fig:compression}{{a}{9}{RMSNorm compression rate for the raw top-PC direction}{figure.caption.18}{}}
+\newlabel{fig:variance}{{5b}{9}{Variance share along the raw-input top PC across block stages}{figure.caption.18}{}}
+\newlabel{sub@fig:variance}{{b}{9}{Variance share along the raw-input top PC across block stages}{figure.caption.18}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces RMSNorm diagnostic summary. The top-PC direction has a much smaller compression ratio than random directions, and stage-wise measurements show lower variance share along the same direction after RMSNorm with high variance share again at the block output.}}{9}{figure.caption.18}\protected@file@percent }
+\newlabel{fig:rmsnorm_mechanism}{{5}{9}{RMSNorm diagnostic summary. The top-PC direction has a much smaller compression ratio than random directions, and stage-wise measurements show lower variance share along the same direction after RMSNorm with high variance share again at the block output}{figure.caption.18}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Variance share along the raw-input top principal component across block stages.}}{9}{table.caption.19}\protected@file@percent }
+\newlabel{tab:rmsnorm_cycle}{{8}{9}{Variance share along the raw-input top principal component across block stages}{table.caption.19}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.7}Controls and Scope}{9}{subsection.4.7}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Block-localization diagnostics around onset.}}{9}{table.caption.20}\protected@file@percent }
+\newlabel{tab:block_localization}{{9}{9}{Block-localization diagnostics around onset}{table.caption.20}{}}
+\bibstyle{unsrt}
+\bibdata{references}
+\bibcite{vaswani2017attention}{1}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Discussion}{10}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Limitations}{10}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}Conclusion}{10}{section.7}\protected@file@percent }
+\bibcite{shai2024belief}{2}
+\bibcite{lawson2024mlsae}{3}
+\bibcite{fernando2026dynamics}{4}
+\bibcite{olsson2022induction}{5}
+\bibcite{conmy2023automated}{6}
+\bibcite{mu2017allbut}{7}
+\bibcite{ethayarajh2019contextual}{8}
+\bibcite{li2020sentence}{9}
+\bibcite{su2021whitening}{10}
+\bibcite{park2024geometry}{11}
+\bibcite{lee2025sharedgeometry}{12}
+\bibcite{skean2025layer}{13}
+\bibcite{viswanathan2025geometrytokens}{14}
+\bibcite{ruppik2025lessismore}{15}
+\bibcite{kataiwa2025intrinsic}{16}
+\bibcite{he2024llamascope}{17}
+\bibcite{lan2024universal}{18}
+\bibcite{marks2024sparsefeaturecircuits}{19}
+\bibcite{balagansky2024mechanistic}{20}
+\bibcite{rai2024practical}{21}
+\bibcite{ren2024semantic}{22}
+\bibcite{singh2024induction}{23}
+\bibcite{haklay2025positionaware}{24}
+\bibcite{rai2026dcd}{25}
+\bibcite{ba2016layer}{26}
+\bibcite{xiong2020layernorm}{27}
+\bibcite{zhang2019rmsnorm}{28}
+\bibcite{chen2026postln}{29}
+\bibcite{qiu2026outlier}{30}
+\bibcite{roh2026anisotropy}{31}
+\bibcite{biderman2023pythia}{32}
+\bibcite{qwen2024qwen25}{33}
+\bibcite{jiang2024mixtral}{34}
+\bibcite{cai2024moesurvey}{35}
+\bibcite{dai2024deepseekmoe}{36}
+\bibcite{herbst2026expert}{37}
+\bibcite{wang2026myth}{38}
+\bibcite{chaudhari2026crosscoders}{39}
+\gdef \@abspage@last{12}

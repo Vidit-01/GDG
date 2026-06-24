@@ -1,0 +1,19 @@
+{
+  "model_key": "gpt2_small",
+  "model_label": "GPT-2 small",
+  "hf_id": "openai-community/gpt2",
+  "role": "small dense baseline",
+  "token_budget": 300000,
+  "seq_len": 512,
+  "batch_size": 8,
+  "tokens_observed_per_layer": 242176,
+  "num_layers": 12,
+  "hidden_size": 768,
+  "dtype": "torch.bfloat16",
+  "cov_dtype": "torch.float32",
+  "device": "cuda",
+  "runtime_sec": 8.909889698028564,
+  "dataset_name": "Salesforce/wikitext",
+  "dataset_config": "wikitext-103-v1",
+  "dataset_split": "validation"
+}

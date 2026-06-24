@@ -1,0 +1,42 @@
+{
+  "spec": {
+    "key": "qwen2_5_14b",
+    "label": "Qwen2.5-14B",
+    "hf_id": "Qwen/Qwen2.5-14B",
+    "default_layers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      10,
+      20,
+      30,
+      40,
+      47
+    ],
+    "localize_layers": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "is_moe": false,
+    "trust_remote_code": false
+  },
+  "layers": [
+    4,
+    5,
+    10,
+    20
+  ],
+  "tokens": 20000,
+  "seq_len": 1024,
+  "batch_size": 1,
+  "sample_limit": 4096,
+  "random_directions": 64,
+  "wdown": true,
+  "power_iterations": 20,
+  "runtime_sec": 10.641157150268555
+}

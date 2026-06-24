@@ -1,0 +1,9 @@
+model_key,model_label,hf_id,role,token_budget,seq_len,batch_size,tokens_observed_per_layer,num_layers,hidden_size,dtype,cov_dtype,device,runtime_sec,dataset_name,dataset_config,dataset_split
+gpt2_medium,GPT-2 medium,openai-community/gpt2-medium,same-family scale,300000,512,4,242176,24,1024,torch.bfloat16,torch.float32,cuda,26.81064772605896,Salesforce/wikitext,wikitext-103-v1,validation
+gpt2_small,GPT-2 small,openai-community/gpt2,small dense baseline,300000,512,8,242176,12,768,torch.bfloat16,torch.float32,cuda,8.909889698028564,Salesforce/wikitext,wikitext-103-v1,validation
+mixtral_8x7b,Mixtral-8x7B,mistralai/Mixtral-8x7B-v0.1,MoE architecture contrast,75000,512,1,74752,32,4096,torch.bfloat16,torch.float32,cuda,766.3643050193787,Salesforce/wikitext,wikitext-103-v1,validation
+pythia_1_4b,Pythia-1.4B,EleutherAI/pythia-1.4b,intermediate dense bridge,250000,512,2,247296,24,2048,torch.bfloat16,torch.float32,cuda,74.74555039405823,Salesforce/wikitext,wikitext-103-v1,validation
+qwen2_5_14b_instruct,Qwen2.5-14B Instruct,Qwen/Qwen2.5-14B-Instruct,matched instruction-tuned 14B,150000,512,1,149504,48,5120,torch.bfloat16,torch.float32,cuda,1670.7523894309998,Salesforce/wikitext,wikitext-103-v1,validation
+qwen2_5_14b,Qwen2.5-14B base,Qwen/Qwen2.5-14B,larger dense base,150000,512,1,149504,48,5120,torch.bfloat16,torch.float32,cuda,1589.9569504261017,Salesforce/wikitext,wikitext-103-v1,validation
+qwen2_5_7b_instruct,Qwen2.5-7B Instruct,Qwen/Qwen2.5-7B-Instruct,matched instruction-tuned 7B,200000,512,1,199680,28,3584,torch.bfloat16,torch.float32,cuda,593.5784018039703,Salesforce/wikitext,wikitext-103-v1,validation
+qwen2_5_7b,Qwen2.5-7B base,Qwen/Qwen2.5-7B,modern dense base,200000,512,1,199680,28,3584,torch.bfloat16,torch.float32,cuda,1509.4010152816772,Salesforce/wikitext,wikitext-103-v1,validation

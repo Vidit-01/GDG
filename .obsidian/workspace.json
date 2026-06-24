@@ -1,0 +1,230 @@
+{
+  "main": {
+    "id": "3ca56ac88314f96d",
+    "type": "split",
+    "children": [
+      {
+        "id": "31724d649f27884a",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "6d0acae9d1f72a59",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "EXPERIMENT_EXPLANATION.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "EXPERIMENT_EXPLANATION"
+            }
+          },
+          {
+            "id": "7c0d1143b693386b",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "residual_geometry_results_section_restructured.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "residual_geometry_results_section_restructured"
+            }
+          }
+        ],
+        "currentTab": 1
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "432063faca90cac2",
+    "type": "split",
+    "children": [
+      {
+        "id": "b8a43e5bc480683d",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "05df1404784a8994",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "32a1b60a611458db",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "0c16cf6951059647",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "d7a7e7c91e4da06c",
+    "type": "split",
+    "children": [
+      {
+        "id": "c39d9833171cccb7",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "31de0e6b11d60177",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "CLAIMS.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks for CLAIMS"
+            }
+          },
+          {
+            "id": "007be5ca0ccb785b",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "CLAIMS.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links from CLAIMS"
+            }
+          },
+          {
+            "id": "873f1621ffaa306b",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "be0cb2d0c2a04329",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "4d341524eb2b28a8",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "CLAIMS.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline of CLAIMS"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "7c0d1143b693386b",
+  "lastOpenFiles": [
+    "tmp/pdfs/draft_page-6.png",
+    "tmp/pdfs/draft_page-5.png",
+    "tmp/pdfs/draft_page-4.png",
+    "tmp/pdfs/draft_page-3.png",
+    "tmp/pdfs/draft_page-2.png",
+    "data/figures/rmsnorm_mechanism_summary.png",
+    "data/figures/rmsnorm_mechanism_summary.pdf",
+    "data/figures/normalization_ablation_summary.png",
+    "data/figures/normalization_ablation_summary.pdf",
+    "data/figures/residual_geometry_depth_summary.png",
+    "data/figures/residual_geometry_depth_summary.pdf",
+    "tmp/pdfs/draft_page-1.png",
+    "data/figures/rmsnorm_correction_cycle.pdf",
+    "data/figures/rmsnorm_correction_cycle.png",
+    "data/figures",
+    "tmp/pdfs",
+    "tmp",
+    "draft.pdf",
+    "draft.aux",
+    "draft.log",
+    "residual_geometry_results_section.md",
+    "residual_geometry_results_section_restructured.md",
+    "EXPERIMENT_EXPLANATION.md",
+    "Results.md",
+    "Experiment Setup.md",
+    "CLAIMS.md"
+  ]
+}

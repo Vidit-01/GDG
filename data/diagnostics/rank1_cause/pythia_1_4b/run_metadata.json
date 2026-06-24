@@ -1,0 +1,48 @@
+{
+  "spec": {
+    "key": "pythia_1_4b",
+    "label": "Pythia-1.4B",
+    "hf_id": "EleutherAI/pythia-1.4b",
+    "default_layers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      10,
+      15,
+      23
+    ],
+    "localize_layers": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "is_moe": false,
+    "trust_remote_code": false
+  },
+  "layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    10,
+    15,
+    23
+  ],
+  "localize_layers": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "tokens": 20000,
+  "seq_len": 512,
+  "batch_size": 1,
+  "sample_limit": 4096,
+  "runtime_sec": 104.50336337089539
+}

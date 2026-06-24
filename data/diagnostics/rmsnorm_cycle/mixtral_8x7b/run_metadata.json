@@ -1,0 +1,41 @@
+{
+  "spec": {
+    "key": "mixtral_8x7b",
+    "label": "Mixtral-8x7B",
+    "hf_id": "mistralai/Mixtral-8x7B-v0.1",
+    "default_layers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      10,
+      20,
+      31
+    ],
+    "localize_layers": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "is_moe": true,
+    "trust_remote_code": false
+  },
+  "layers": [
+    1,
+    2,
+    5,
+    10
+  ],
+  "tokens": 12000,
+  "seq_len": 1024,
+  "batch_size": 1,
+  "sample_limit": 4096,
+  "random_directions": 64,
+  "wdown": true,
+  "power_iterations": 20,
+  "runtime_sec": 107.00250959396362
+}

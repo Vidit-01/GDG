@@ -1,0 +1,19 @@
+{
+  "model_key": "qwen2_5_7b_instruct",
+  "model_label": "Qwen2.5-7B Instruct",
+  "hf_id": "Qwen/Qwen2.5-7B-Instruct",
+  "role": "matched instruction-tuned 7B",
+  "token_budget": 200000,
+  "seq_len": 512,
+  "batch_size": 1,
+  "tokens_observed_per_layer": 199680,
+  "num_layers": 28,
+  "hidden_size": 3584,
+  "dtype": "torch.bfloat16",
+  "cov_dtype": "torch.float32",
+  "device": "cuda",
+  "runtime_sec": 593.5784018039703,
+  "dataset_name": "Salesforce/wikitext",
+  "dataset_config": "wikitext-103-v1",
+  "dataset_split": "validation"
+}

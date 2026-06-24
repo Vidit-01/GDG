@@ -1,0 +1,19 @@
+{
+  "model_key": "gpt2_medium",
+  "model_label": "GPT-2 medium",
+  "hf_id": "openai-community/gpt2-medium",
+  "role": "same-family scale",
+  "token_budget": 300000,
+  "seq_len": 512,
+  "batch_size": 4,
+  "tokens_observed_per_layer": 242176,
+  "num_layers": 24,
+  "hidden_size": 1024,
+  "dtype": "torch.bfloat16",
+  "cov_dtype": "torch.float32",
+  "device": "cuda",
+  "runtime_sec": 26.81064772605896,
+  "dataset_name": "Salesforce/wikitext",
+  "dataset_config": "wikitext-103-v1",
+  "dataset_split": "validation"
+}

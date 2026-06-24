@@ -1,0 +1,5 @@
+key,label,hf_id,role,token_budget,seq_len,batch_size,is_moe,trust_remote_code
+qwen2_5_7b,Qwen2.5-7B base,Qwen/Qwen2.5-7B,modern dense base,200000,512,1,False,False
+qwen2_5_7b_instruct,Qwen2.5-7B Instruct,Qwen/Qwen2.5-7B-Instruct,matched instruction-tuned 7B,200000,512,1,False,False
+qwen2_5_14b,Qwen2.5-14B base,Qwen/Qwen2.5-14B,larger dense base,150000,512,1,False,False
+qwen2_5_14b_instruct,Qwen2.5-14B Instruct,Qwen/Qwen2.5-14B-Instruct,matched instruction-tuned 14B,150000,512,1,False,False

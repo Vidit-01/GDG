@@ -1,0 +1,19 @@
+{
+  "model_key": "mixtral_8x7b",
+  "model_label": "Mixtral-8x7B",
+  "hf_id": "mistralai/Mixtral-8x7B-v0.1",
+  "role": "MoE architecture contrast",
+  "token_budget": 75000,
+  "seq_len": 512,
+  "batch_size": 1,
+  "tokens_observed_per_layer": 74752,
+  "num_layers": 32,
+  "hidden_size": 4096,
+  "dtype": "torch.bfloat16",
+  "cov_dtype": "torch.float32",
+  "device": "cuda",
+  "runtime_sec": 766.3643050193787,
+  "dataset_name": "Salesforce/wikitext",
+  "dataset_config": "wikitext-103-v1",
+  "dataset_split": "validation"
+}
