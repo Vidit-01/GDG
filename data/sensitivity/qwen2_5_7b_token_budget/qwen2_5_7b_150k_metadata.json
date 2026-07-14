@@ -1,0 +1,20 @@
+{
+  "model_key": "qwen2_5_7b",
+  "model_label": "Qwen2.5-7B base",
+  "hf_id": "Qwen/Qwen2.5-7B",
+  "seq_len": 512,
+  "batch_size": 1,
+  "sample_limit": 512,
+  "cov_dtype": "torch.float32",
+  "run_name": "qwen2_5_7b_150k",
+  "requested_token_budget": 150000,
+  "observed_tokens_per_layer": 149504,
+  "num_layers": 28,
+  "hidden_size": 3584,
+  "dtype": "torch.bfloat16",
+  "device": "cuda",
+  "runtime_sec": 357.28688859939575,
+  "dataset_name": "Salesforce/wikitext",
+  "dataset_config": "wikitext-103-v1",
+  "dataset_split": "validation"
+}
