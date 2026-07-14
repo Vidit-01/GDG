@@ -24,7 +24,7 @@ class AnalysisResults:
         if mode not in {"bundle", "csv", "json"}:
             raise ValueError("save_mode must be one of: 'bundle', 'csv', 'json'.")
 
-        output_dir = Path(save_dir or self.metadata.get("run_name") or "residual_geometry_run")
+        output_dir = Path(save_dir or self.metadata.get("run_name") or "representation_geometry_run")
         output_dir.mkdir(parents=True, exist_ok=True)
 
         if mode in {"bundle", "csv"}:

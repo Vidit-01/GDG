@@ -5,7 +5,7 @@ from pathlib import Path
 
 import torch
 
-from residual_geometry.api import analyze_model
+from representation_geometry.api import analyze_model
 
 
 class TinyBlock(torch.nn.Module):
@@ -25,14 +25,23 @@ class TinyTransformer(torch.nn.Module):
         self.blocks = torch.nn.ModuleList([TinyBlock(dim) for _ in range(num_layers)])
         self.lm_head = torch.nn.Linear(dim, vocab_size)
 
-    def forward(self, input_ids: torch.Tensor, attention_mask: torch.Tensor | None = None, use_cache: bool = False):
+    def forward(
+        self,
+        input_ids: torch.Tensor,
+        attention_mask: torch.Tensor | None = None,
+        use_cache: bool = False,
+    ):
         hidden = self.embed(input_ids)
         for block in self.blocks:
             hidden = block(hidden)
         return {"logits": self.lm_head(hidden)}
 
 
-def make_batches(num_batches: int = 4, batch_size: int = 2, seq_len: int = 5) -> list[dict[str, torch.Tensor]]:
+def make_batches(
+    num_batches: int = 4,
+    batch_size: int = 2,
+    seq_len: int = 5,
+) -> list[dict[str, torch.Tensor]]:
     generator = torch.Generator().manual_seed(0)
     batches = []
     for _ in range(num_batches):
@@ -42,7 +51,7 @@ def make_batches(num_batches: int = 4, batch_size: int = 2, seq_len: int = 5) ->
 
 
 def main(argv: list[str] | None = None) -> None:
-    parser = argparse.ArgumentParser(description="Run a tiny residual-geometry smoke test.")
+    parser = argparse.ArgumentParser(description="Run a tiny representation-geometry smoke test.")
     parser.add_argument("--out-dir", type=Path, default=Path(".tmp") / "smoke")
     args = parser.parse_args(argv)
 

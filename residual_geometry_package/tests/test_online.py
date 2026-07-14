@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import torch
 
-from residual_geometry import RunningCovariance
+from representation_geometry import RunningCovariance
 
 
 def test_running_covariance_matches_direct_covariance() -> None:

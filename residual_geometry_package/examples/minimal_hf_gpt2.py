@@ -5,7 +5,7 @@ from pathlib import Path
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-from residual_geometry import analyze_model
+from representation_geometry import analyze_model
 
 
 def make_dataloader(tokenizer, texts: list[str], seq_len: int = 64, batch_size: int = 2):

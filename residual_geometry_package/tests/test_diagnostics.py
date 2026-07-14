@@ -2,7 +2,11 @@ from __future__ import annotations
 
 import torch
 
-from residual_geometry.diagnostics import spectrum_metrics_from_activations, transform_activation
+from representation_geometry.diagnostics import (
+    available_diagnostics,
+    spectrum_metrics_from_activations,
+    transform_activation,
+)
 
 
 def test_token_rms_transform_has_unit_rms() -> None:
@@ -16,3 +20,7 @@ def test_spectrum_metrics_from_activations_returns_core_fields() -> None:
     x = torch.randn(16, 4)
     metrics = spectrum_metrics_from_activations(x)
     assert {"d_pr", "d_pr_norm", "top1_share", "k90"}.issubset(metrics)
+
+
+def test_available_diagnostics_includes_normalization_ablation() -> None:
+    assert "normalization_ablation" in available_diagnostics()

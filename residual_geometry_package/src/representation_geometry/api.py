@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import importlib.metadata
+import platform
 import time
 from collections.abc import Iterable, Mapping, Sequence
 from typing import Any
@@ -7,18 +9,19 @@ from typing import Any
 import pandas as pd
 import torch
 
-from residual_geometry.diagnostics import normalization_ablation_metrics
-from residual_geometry.hooks import (
+from representation_geometry.diagnostics import DIAGNOSTIC_REGISTRY, available_diagnostics
+from representation_geometry.hooks import (
     ResidualStatsStore,
     get_input_device,
-    get_transformer_blocks,
     move_to_device,
-    parse_layers,
-    register_residual_input_hooks,
+    register_activation_hooks,
+    resolve_hook_targets,
 )
-from residual_geometry.metrics import compute_metrics_from_stats
-from residual_geometry.moe import MoERouterStats
-from residual_geometry.results import AnalysisResults
+from representation_geometry.metrics import compute_metrics_from_stats
+from representation_geometry.moe import MoERouterStats
+from representation_geometry.results import AnalysisResults
+
+ARTIFACT_SCHEMA_VERSION = "0.1"
 
 
 def analyze_model(
@@ -40,6 +43,9 @@ def analyze_model(
     trust_remote_code: bool = False,
     output_router_logits: bool | str = "auto",
     run_name: str | None = None,
+    tokenizer_name: str | None = None,
+    dataset_name: str | None = None,
+    run_metadata: Mapping[str, Any] | None = None,
 ) -> AnalysisResults:
     """Analyze residual-stream covariance geometry for a transformer model.
 
@@ -63,7 +69,10 @@ def analyze_model(
     diagnostics:
         Optional diagnostics. Currently supports ``"normalization_ablation"``.
     layers:
-        ``"all"`` or a sequence of integer block indices.
+        ``"all"`` or a sequence of integer block indices for residual hooks.
+    hook_point:
+        ``"residual_input"``, ``"residual_output"``, ``"module_input:<path>"``,
+        or ``"module_output:<path>"``.
     save_mode:
         ``None``, ``"json"``, ``"csv"``, or ``"bundle"``.
     save_dir:
@@ -72,12 +81,10 @@ def analyze_model(
 
     if dataloader is None:
         raise ValueError("dataloader is required; pass tokenized batches for the model.")
-    if hook_point != "residual_input":
-        raise ValueError("Only hook_point='residual_input' is currently supported by analyze_model.")
 
     metric_names = _normalize_metrics(metrics)
     diagnostic_names = set(diagnostics or [])
-    unknown_diagnostics = diagnostic_names - {"normalization_ablation"}
+    unknown_diagnostics = diagnostic_names - set(available_diagnostics())
     if unknown_diagnostics:
         raise ValueError(f"Unknown diagnostics: {sorted(unknown_diagnostics)}")
 
@@ -88,13 +95,16 @@ def analyze_model(
     if device is not None and not _has_device_map(model_obj):
         model_obj.to(input_device)
 
-    blocks = get_transformer_blocks(model_obj)
-    layer_ids = parse_layers(layers, len(blocks))
+    hook_targets, hook_metadata = resolve_hook_targets(
+        model_obj,
+        hook_point=hook_point,
+        layers=layers,
+    )
     store = ResidualStatsStore(sample_limit=sample_limit)
-    handles = register_residual_input_hooks(blocks, layer_ids, store)
+    handles = register_activation_hooks(hook_targets, store, hook_point=hook_point)
 
-    router_stats = _make_router_stats(model_obj, len(blocks), output_router_logits)
-    ask_router_logits = router_stats is not None and bool(output_router_logits)
+    router_stats = _make_router_stats(model_obj, len(hook_targets), output_router_logits)
+    ask_router_logits = router_stats is not None and output_router_logits is not False
 
     started = time.time()
     batches_seen = 0
@@ -107,7 +117,11 @@ def analyze_model(
                     break
                 batch_tokens = _count_tokens(batch)
                 moved_batch = move_to_device(batch, input_device)
-                outputs = _call_model(model_obj, moved_batch, output_router_logits=ask_router_logits)
+                outputs = _call_model(
+                    model_obj,
+                    moved_batch,
+                    output_router_logits=ask_router_logits,
+                )
                 if router_stats is not None:
                     router_stats.update_from_outputs(outputs)
                 batches_seen += 1
@@ -121,13 +135,15 @@ def analyze_model(
         model_key=_safe_model_key(model_id),
         model_label=model_id,
         novelty_k=novelty_k,
+        include_spectrum_metrics="spectrum" in metric_names or "default" in metric_names,
         include_sample_metrics="sample" in metric_names or "default" in metric_names,
+        include_novelty_metrics="novelty" in metric_names or "default" in metric_names,
     )
 
     router_df = router_stats.to_frame() if router_stats is not None else pd.DataFrame()
     diagnostic_tables: dict[str, pd.DataFrame] = {}
-    if "normalization_ablation" in diagnostic_names:
-        diagnostic_tables["normalization_ablation"] = normalization_ablation_metrics(
+    for diagnostic_name in sorted(diagnostic_names):
+        diagnostic_tables[diagnostic_name] = DIAGNOSTIC_REGISTRY[diagnostic_name](
             store.stats,
             model_key=_safe_model_key(model_id),
             model_label=model_id,
@@ -135,14 +151,16 @@ def analyze_model(
 
     runtime_sec = time.time() - started
     metadata = {
+        "artifact_schema_version": ARTIFACT_SCHEMA_VERSION,
         "model_id": model_id,
         "model_class": type(model_obj).__name__,
         "max_tokens": max_tokens,
         "tokens_observed": int(tokens_seen),
         "batches_observed": int(batches_seen),
-        "num_blocks": len(blocks),
-        "layers": layer_ids,
+        "num_blocks": hook_metadata.get("num_blocks"),
+        "layers": hook_metadata.get("layers"),
         "hook_point": hook_point,
+        "hook_targets": hook_metadata.get("hook_targets", []),
         "sample_limit": sample_limit,
         "novelty_k": novelty_k,
         "metrics": sorted(metric_names),
@@ -151,7 +169,13 @@ def analyze_model(
         "runtime_sec": runtime_sec,
         "save_mode": save_mode,
         "run_name": run_name,
+        "tokenizer": tokenizer_name,
+        "dataset": dataset_name,
+        "model_config": _model_config_summary(model_obj),
+        "software": _software_versions(),
     }
+    if run_metadata:
+        metadata["run_metadata"] = dict(run_metadata)
 
     results = AnalysisResults(
         metrics=metrics_df,
@@ -187,9 +211,9 @@ def _resolve_model(
     trust_remote_code: bool,
 ) -> tuple[torch.nn.Module, str]:
     if model is not None:
-        return model, str(model_name or type(model).__name__)
+        return model, str(model_name or _infer_model_id(model))
     if isinstance(model_name, torch.nn.Module):
-        return model_name, type(model_name).__name__
+        return model_name, _infer_model_id(model_name)
     if isinstance(model_name, str):
         try:
             from transformers import AutoModelForCausalLM
@@ -201,11 +225,13 @@ def _resolve_model(
         kwargs.update(dict(model_kwargs or {}))
         loaded = AutoModelForCausalLM.from_pretrained(model_name, **kwargs)
         return loaded, model_name
-    raise ValueError("Pass either model_name=<hf id>, model_name=<model object>, or model=<model object>.")
+    raise ValueError(
+        "Pass either model_name=<hf id>, model_name=<model object>, or model=<model object>."
+    )
 
 
 def _has_device_map(model: torch.nn.Module) -> bool:
-    return hasattr(model, "hf_device_map") and bool(getattr(model, "hf_device_map"))
+    return hasattr(model, "hf_device_map") and bool(model.hf_device_map)
 
 
 def _make_router_stats(
@@ -271,7 +297,9 @@ def _count_tokens(batch: Any) -> int:
     if isinstance(batch, (tuple, list)):
         for value in batch:
             if isinstance(value, torch.Tensor):
-                return int(value.numel()) if value.ndim <= 2 else int(value.shape[0] * value.shape[1])
+                if value.ndim <= 2:
+                    return int(value.numel())
+                return int(value.shape[0] * value.shape[1])
     return 0
 
 
@@ -283,3 +311,56 @@ def _safe_model_key(model_id: str) -> str:
         .replace(":", "_")
         .lower()
     )
+
+
+def _infer_model_id(model: torch.nn.Module) -> str:
+    name_or_path = getattr(model, "name_or_path", None)
+    if name_or_path:
+        return str(name_or_path)
+    config = getattr(model, "config", None)
+    config_name = getattr(config, "_name_or_path", None)
+    if config_name:
+        return str(config_name)
+    return type(model).__name__
+
+
+def _model_config_summary(model: torch.nn.Module) -> dict[str, Any]:
+    config = getattr(model, "config", None)
+    if config is None:
+        return {}
+
+    fields = [
+        "model_type",
+        "architectures",
+        "hidden_size",
+        "n_embd",
+        "num_hidden_layers",
+        "n_layer",
+        "num_attention_heads",
+        "n_head",
+        "intermediate_size",
+        "vocab_size",
+    ]
+    summary: dict[str, Any] = {}
+    for field in fields:
+        value = getattr(config, field, None)
+        if value is not None:
+            summary[field] = value
+    return summary
+
+
+def _software_versions() -> dict[str, str | None]:
+    return {
+        "python": platform.python_version(),
+        "torch": torch.__version__,
+        "pandas": pd.__version__,
+        "representation_geometry": _distribution_version("representation-geometry"),
+        "transformers": _distribution_version("transformers"),
+    }
+
+
+def _distribution_version(package: str) -> str | None:
+    try:
+        return importlib.metadata.version(package)
+    except importlib.metadata.PackageNotFoundError:
+        return None

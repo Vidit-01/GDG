@@ -8,7 +8,7 @@ import pandas as pd
 import torch
 import torch.nn.functional as F
 
-from residual_geometry.online import RunningCovariance
+from representation_geometry.online import RunningCovariance
 
 
 def metric_from_eigenvalues(values: np.ndarray) -> dict[str, float | int]:
@@ -67,7 +67,9 @@ def compute_metrics_from_stats(
     model_key: str,
     model_label: str,
     novelty_k: int = 32,
+    include_spectrum_metrics: bool = True,
     include_sample_metrics: bool = True,
+    include_novelty_metrics: bool = True,
 ) -> tuple[pd.DataFrame, pd.DataFrame, dict[str, np.ndarray]]:
     metric_rows: list[dict[str, Any]] = []
     top_vectors: dict[int, np.ndarray] = {}
@@ -96,7 +98,8 @@ def compute_metrics_from_stats(
             "tokens_observed": int(stat.n),
             "hidden_dim": int(stat.dim),
         }
-        row.update(metric_from_eigenvalues(values))
+        if include_spectrum_metrics:
+            row.update(metric_from_eigenvalues(values))
 
         sample = stat.sample()
         samples[layer_idx] = sample
@@ -105,24 +108,36 @@ def compute_metrics_from_stats(
         metric_rows.append(row)
 
     novelty_rows: list[dict[str, Any]] = []
-    for left, right in zip(layer_ids, layer_ids[1:]):
-        novelty_rows.append(
-            {
-                "model_key": model_key,
-                "model_label": model_label,
-                "layer": left,
-                "transition": f"{left}->{right}",
-                "novelty_k": min(novelty_k, top_vectors[left].shape[1], top_vectors[right].shape[1]),
-                "feature_subspace_novelty": subspace_novelty(top_vectors[left], top_vectors[right]),
-                "linear_cka": linear_cka(samples[left], samples[right]),
-                "layer_cosine_sim": layer_cosine_sim(samples[left], samples[right]),
-            }
-        )
+    if include_novelty_metrics:
+        for left, right in zip(layer_ids, layer_ids[1:], strict=False):
+            novelty_k_used = min(
+                novelty_k,
+                top_vectors[left].shape[1],
+                top_vectors[right].shape[1],
+            )
+            novelty_rows.append(
+                {
+                    "model_key": model_key,
+                    "model_label": model_label,
+                    "layer": left,
+                    "transition": f"{left}->{right}",
+                    "novelty_k": novelty_k_used,
+                    "feature_subspace_novelty": subspace_novelty(
+                        top_vectors[left],
+                        top_vectors[right],
+                    ),
+                    "linear_cka": linear_cka(samples[left], samples[right]),
+                    "layer_cosine_sim": layer_cosine_sim(samples[left], samples[right]),
+                }
+            )
 
     return pd.DataFrame(metric_rows), pd.DataFrame(novelty_rows), eigenvalues
 
 
-def sample_svd_metrics(x: torch.Tensor, topk_components: tuple[int, ...] = (4, 8, 16, 32)) -> dict[str, float]:
+def sample_svd_metrics(
+    x: torch.Tensor,
+    topk_components: tuple[int, ...] = (4, 8, 16, 32),
+) -> dict[str, float]:
     if x.shape[0] < 2:
         return _empty_sample_metrics(topk_components)
 

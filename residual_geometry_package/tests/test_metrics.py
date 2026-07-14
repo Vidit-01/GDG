@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from residual_geometry import metric_from_eigenvalues, subspace_novelty
+from representation_geometry import metric_from_eigenvalues, subspace_novelty
 
 
 def test_metric_from_eigenvalues() -> None:

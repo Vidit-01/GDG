@@ -7,20 +7,17 @@ Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones,
 \newblock In {\em Advances in Neural Information Processing Systems (NeurIPS)},
   2017.
 
-\bibitem{shai2024belief}
-Asher Shai et~al.
-\newblock Transformers represent belief state geometry in their residual
-  stream, 2024.
+\bibitem{mu2017allbut}
+Jiaqi Mu, Suma Bhat, and Pramod Viswanath.
+\newblock All-but-the-top: Simple and effective postprocessing for word
+  representations.
+\newblock {\em arXiv preprint arXiv:1702.01417}, 2017.
 
-\bibitem{lawson2024mlsae}
-Tim Lawson, Lucy Farnik, Conor Houghton, and Laurence Aitchison.
-\newblock Residual stream analysis with multi-layer saes.
-\newblock In {\em International Conference on Learning Representations}, 2025.
-
-\bibitem{fernando2026dynamics}
-Jesseba Fernando and Grigori Guitchounts.
-\newblock Dynamics of the transformer residual stream: Coupling spectral
-  geometry to network topology, 2026.
+\bibitem{ethayarajh2019contextual}
+Kawin Ethayarajh.
+\newblock How contextual are contextualized word representations? comparing the
+  geometry of bert, elmo, and gpt-2 embeddings.
+\newblock In {\em Proceedings of EMNLP-IJCNLP}, 2019.
 
 \bibitem{olsson2022induction}
 Catherine Olsson, Nelson Elhage, Neel Nanda, Nicholas Joseph, Nova DasSarma,
@@ -34,17 +31,15 @@ Arthur Conmy, Augustine~N. Mavor-Parker, Aidan Lynch, Stefan Heimersheim, and
 \newblock Towards automated circuit discovery for mechanistic interpretability.
 \newblock {\em arXiv preprint arXiv:2304.14997}, 2023.
 
-\bibitem{mu2017allbut}
-Jiaqi Mu, Suma Bhat, and Pramod Viswanath.
-\newblock All-but-the-top: Simple and effective postprocessing for word
-  representations.
-\newblock {\em arXiv preprint arXiv:1702.01417}, 2017.
+\bibitem{shai2024belief}
+Asher Shai et~al.
+\newblock Transformers represent belief state geometry in their residual
+  stream, 2024.
 
-\bibitem{ethayarajh2019contextual}
-Kawin Ethayarajh.
-\newblock How contextual are contextualized word representations? comparing the
-  geometry of bert, elmo, and gpt-2 embeddings.
-\newblock In {\em Proceedings of EMNLP-IJCNLP}, 2019.
+\bibitem{lawson2024mlsae}
+Tim Lawson, Lucy Farnik, Conor Houghton, and Laurence Aitchison.
+\newblock Residual stream analysis with multi-layer saes.
+\newblock In {\em International Conference on Learning Representations}, 2025.
 
 \bibitem{li2020sentence}
 Bohan Li, Hao Zhou, Junsheng He, Mingxuan Wang, Yiming Yang, and Lei Li.
@@ -57,88 +52,17 @@ Jianlin Su, Jiarun Cao, Weijie Liu, and Yangyiwen Ou.
   retrieval.
 \newblock {\em arXiv preprint arXiv:2103.15316}, 2021.
 
-\bibitem{park2024geometry}
-Kiho Park, Yo~Joong Choe, and Victor Veitch.
-\newblock The geometry of categorical and hierarchical concepts in large
-  language models, 2024.
+\bibitem{roy2007effective}
+Olivier Roy and Martin Vetterli.
+\newblock The effective rank: A measure of effective dimensionality.
+\newblock In {\em Proceedings of the 15th European Signal Processing Conference
+  (EUSIPCO)}, 2007.
 
-\bibitem{lee2025sharedgeometry}
-Andrew Lee, Melanie Weber, Fernanda Vi{\'e}gas, and Martin Wattenberg.
-\newblock Shared global and local geometry of language model embeddings.
-\newblock In {\em Conference on Language Modeling}, 2025.
-
-\bibitem{skean2025layer}
-Oscar Skean, Md~Rifat Arefin, Dan Zhao, Niket Patel, Jalal Naghiyev, Yann
-  LeCun, and Ravid Shwartz-Ziv.
-\newblock Layer by layer: Uncovering hidden representations in language models.
-\newblock In {\em International Conference on Machine Learning}, 2025.
-
-\bibitem{viswanathan2025geometrytokens}
-Karthik Viswanathan, Yuri Gardinazzi, Giada Panerai, Alberto Cazzaniga, and
-  Matteo Biagetti.
-\newblock The geometry of tokens in internal representations of large language
-  models, 2025.
-
-\bibitem{ruppik2025lessismore}
-Benjamin~Matthias Ruppik et~al.
-\newblock Less is more: Local intrinsic dimensions of contextual language
-  models, 2025.
-
-\bibitem{kataiwa2025intrinsic}
-Takuya Kataiwa, Cho Hakaze, and Tetsushi Ohki.
-\newblock Measuring intrinsic dimension of token embeddings, 2025.
-
-\bibitem{he2024llamascope}
-Zhengfu He et~al.
-\newblock Llama scope: Extracting millions of features from llama-3.1-8b with
-  sparse autoencoders, 2024.
-
-\bibitem{lan2024universal}
-Michael Lan, Philip Torr, Austin Meek, Ashkan Khakzar, David Krueger, and Fazl
-  Barez.
-\newblock Sparse autoencoders reveal universal feature spaces across large
-  language models, 2024.
-
-\bibitem{marks2024sparsefeaturecircuits}
-Samuel Marks, Can Rager, Eric~J. Michaud, Yonatan Belinkov, David Bau, and
-  Aaron Mueller.
-\newblock Sparse feature circuits: Discovering and editing interpretable causal
-  graphs in language models.
-\newblock In {\em International Conference on Learning Representations}, 2025.
-
-\bibitem{balagansky2024mechanistic}
-Nikita Balagansky, Ian Maksimov, and Daniil Gavrilov.
-\newblock Mechanistic permutability: Match features across layers, 2024.
-
-\bibitem{rai2024practical}
-Daking Rai, Yilun Zhou, Shi Feng, Abulhair Saparov, and Ziyu Yao.
-\newblock A practical review of mechanistic interpretability for
-  transformer-based language models, 2024.
-
-\bibitem{ren2024semantic}
-Jie Ren, Qipeng Guo, Hang Yan, Dongrui Liu, Quanshi Zhang, Xipeng Qiu, and
-  Dahua Lin.
-\newblock Identifying semantic induction heads to understand in-context
-  learning.
-\newblock In {\em Findings of the Association for Computational Linguistics:
-  ACL 2024}, 2024.
-
-\bibitem{singh2024induction}
-Aaditya~K. Singh, Ted Moskovitz, Felix Hill, Stephanie C.~Y. Chan, and
-  Andrew~M. Saxe.
-\newblock What needs to go right for an induction head? a mechanistic study of
-  in-context learning circuits and their formation, 2024.
-
-\bibitem{haklay2025positionaware}
-Tom Haklay et~al.
-\newblock Position-aware automatic circuit discovery.
-\newblock In {\em Proceedings of the 63rd Annual Meeting of the Association for
-  Computational Linguistics}, 2025.
-
-\bibitem{rai2026dcd}
-Daking Rai, Mor Geva, and Ziyu Yao.
-\newblock Data-driven circuit discovery for interpretability of language
-  models, 2026.
+\bibitem{garrido2022rankme}
+Quentin Garrido, Randall Balestriero, Laurent Najman, and Yann LeCun.
+\newblock Rankme: Assessing the downstream performance of pretrained
+  self-supervised representations by their rank.
+\newblock {\em arXiv preprint arXiv:2210.02885}, 2022.
 
 \bibitem{ba2016layer}
 Jimmy~Lei Ba, Jamie~Ryan Kiros, and Geoffrey~E. Hinton.
@@ -157,19 +81,11 @@ Biao Zhang and Rico Sennrich.
 \newblock In {\em Advances in Neural Information Processing Systems (NeurIPS)},
   2019.
 
-\bibitem{chen2026postln}
-Chen Chen and Lai Wei.
-\newblock Post-layernorm is back: Stable, expressive, and deep, 2026.
-
-\bibitem{qiu2026outlier}
-Zihan Qiu et~al.
-\newblock A unified view of attention and residual sinks: Outlier-driven
-  rescaling is essential for transformer training, 2026.
-
-\bibitem{roh2026anisotropy}
-Youngji Roh, Hyunjin Cho, and Jaehyung Kim.
-\newblock Embracing anisotropy: Turning massive activations into interpretable
-  control knobs for large language models, 2026.
+\bibitem{radford2019language}
+Alec Radford, Jeffrey Wu, Rewon Child, David Luan, Dario Amodei, and Ilya
+  Sutskever.
+\newblock Language models are unsupervised multitask learners.
+\newblock Technical report, OpenAI, 2019.
 
 \bibitem{biderman2023pythia}
 Stella Biderman et~al.
@@ -191,26 +107,13 @@ Albert~Q. Jiang et~al.
 Weilin Cai, Juyong Jiang, Fan Wang, Jing Tang, Sunghun Kim, and Jiayi Huang.
 \newblock A survey on mixture of experts, 2024.
 
-\bibitem{dai2024deepseekmoe}
-Damai Dai et~al.
-\newblock Deepseekmoe: Towards ultimate expert specialization in
-  mixture-of-experts language models.
-\newblock In {\em Proceedings of the 62nd Annual Meeting of the Association for
-  Computational Linguistics}, 2024.
-
-\bibitem{herbst2026expert}
-Jeremy Herbst, Stefan Wermter, and Jae~Hee Lee.
-\newblock The expert strikes back: Interpreting mixture-of-experts language
-  models at expert level.
-\newblock In {\em International Conference on Machine Learning}, 2026.
-
 \bibitem{wang2026myth}
 Xi~Wang, Soufiane Hayou, and Eric Nalisnick.
 \newblock The myth of expert specialization in moes: Why routing reflects
   geometry, not necessarily domain expertise, 2026.
 
-\bibitem{chaudhari2026crosscoders}
-Marmik Chaudhari, Nishkal Hundia, and Idhant Gulati.
-\newblock Sparse crosscoders for diffing moes and dense models, 2026.
+\bibitem{merity2016pointer}
+Stephen Merity, Caiming Xiong, James Bradbury, and Richard Socher.
+\newblock Pointer sentinel mixture models, 2016.
 
 \end{thebibliography}

@@ -6,8 +6,10 @@ import pandas as pd
 import torch
 import torch.nn.functional as F
 
-from residual_geometry.metrics import metric_from_eigenvalues
-from residual_geometry.online import RunningCovariance
+from representation_geometry.metrics import metric_from_eigenvalues
+from representation_geometry.online import RunningCovariance
+
+DiagnosticFn = Any
 
 
 def transform_activation(x: torch.Tensor, variant: str) -> torch.Tensor:
@@ -63,3 +65,12 @@ def normalization_ablation_metrics(
             )
             rows.append(row)
     return pd.DataFrame(rows)
+
+
+DIAGNOSTIC_REGISTRY: dict[str, DiagnosticFn] = {
+    "normalization_ablation": normalization_ablation_metrics,
+}
+
+
+def available_diagnostics() -> tuple[str, ...]:
+    return tuple(sorted(DIAGNOSTIC_REGISTRY))

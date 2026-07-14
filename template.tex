@@ -48,36 +48,35 @@
 \maketitle
 
 \begin{abstract}
-Some modern transformer language models exhibit near-rank-1 raw residual covariance across many middle layers, but this does not imply rank-1 computation. Under a fixed frozen-evaluation protocol on WikiText-103, we measure covariance spectra across dense, instruction-tuned, and mixture-of-experts models. Qwen2.5 and Mixtral show sustained low-dimensional raw residual regimes with aligned leading principal directions, while GPT-2 and Pythia serve as contrast cases. Normalization and block-stage diagnostics show that RMSNorm-normalized sublayer inputs remain much higher-dimensional, even when the same leading direction has high variance share in the raw residual stream.
+Some modern transformer language models exhibit near-rank-1 raw residual covariance across many middle layers. We show that this phenomenon should not be interpreted as rank-1 computation. Under a fixed frozen-evaluation protocol on WikiText-103, we measure covariance spectra across dense, instruction-tuned, and mixture-of-experts models. Qwen2.5 and Mixtral show sustained low-dimensional raw residual covariance regimes with aligned leading principal directions, while GPT-2 and Pythia serve as contrast cases. RMSNorm and block-stage diagnostics show that the dominant raw direction is strongly attenuated in normalized sublayer inputs, even when the same direction has high variance share again in later raw residual states. These results suggest that residual-stream covariance should be interpreted as storage geometry rather than a direct proxy for computation-facing dimensionality.
 \end{abstract}
 
 
 \section{Introduction}
 
-Transformer language models have become the dominant architecture for modern artificial intelligence, achieving remarkable performance across language, vision, and multimodal tasks. Despite their empirical success, many aspects of their internal representation dynamics remain poorly understood. Transformer language models maintain a residual stream that carries token representations from one block to the next. Although this stream has a high nominal hidden dimension, its activations may occupy a much smaller effective subspace at particular depths. Understanding this geometry may help characterize how representations evolve across depth.
+Transformer language models build representations through residual addition, attention, feed-forward computation, and normalization~\cite{vaswani2017attention}. We use \emph{raw residual stream} to mean the unnormalized hidden state stored between blocks before RMSNorm or LayerNorm is applied. Although this state has a high nominal hidden dimension, its covariance across tokens can concentrate in a much smaller effective subspace at particular depths.
 
-Every attention and feed-forward module reads from and writes to this shared pathway. If variance in the stored residual stream becomes concentrated in a few directions, covariance analysis may make the representation appear low-dimensional even when the normalized inputs consumed by sublayers remain richer. Separating raw residual geometry from normalized computational inputs is necessary for interpreting spectral measurements.
+Prior work has shown that language-model representations are often anisotropic and contain dominant shared components~\cite{mu2017allbut,ethayarajh2019contextual}. A common way to summarize such internal representations is to measure covariance spectra across hidden states. However, in pre-normalized transformer architectures, the raw residual stream is not necessarily the same object consumed by attention and MLP sublayers. This creates an interpretive risk: a raw residual state may appear low-dimensional even when the computation-facing normalized input remains high-dimensional.
 
-We study residual-stream geometry in pretrained language models without changing model weights or activations. We measure layerwise covariance spectra, effective dimensionality, and dominant-direction statistics across several model families. We additionally use targeted diagnostics to compare raw residual states with normalized views and with intermediate block stages.
+We ask whether low-dimensional residual covariance reflects a genuine collapse of computational state, or whether it is partly a property of the raw residual storage space that is altered by normalization before sublayer computation. We study this question in pretrained language models without changing model weights or activations. We measure layerwise covariance spectra, effective dimensionality, and dominant-direction statistics across several model families, then compare raw residual states with normalized views and intermediate block stages.
+
+Our contributions are:
+\begin{itemize}
+    \item We identify sustained near-rank-1 raw residual covariance regimes in Qwen2.5 and Mixtral, but not in GPT-2 or Pythia under the same protocol.
+    \item We show that the dominant raw principal direction is aligned across many sampled layers, indicating a persistent common direction in the raw residual stream.
+    \item We demonstrate through normalization ablations and block-stage diagnostics that normalized sublayer inputs remain substantially higher-dimensional than the corresponding raw residual covariance.
+    \item We argue that residual covariance geometry should be separated from computation-facing geometry when interpreting transformer internals.
+\end{itemize}
 
 \section{Related Work}
-\paragraph{Residual stream geometry and mechanistic structure.}
-The transformer architecture makes residual addition, attention, feed-forward computation, and normalization the basic route by which token states evolve across depth~\cite{vaswani2017attention}. Because every block writes back into the residual pathway, that pathway remains a natural object for covariance-geometry analysis. Recent work now strengthens this motivation with residual-stream-specific evidence rather than only behavior-level circuit analyses. In controlled settings, transformers have been shown to represent belief-state geometry in the residual stream, with some tasks preserving that geometry in the final residual state and others distributing it across layers~\cite{shai2024belief}. Complementarily, multi-layer sparse-autoencoder analyses treat the residual stream itself as the carrier of features that persist, split, or reappear across depth, providing a direct bridge between geometric summaries and mechanistic features~\cite{lawson2024mlsae}. Very recent dynamical work further argues that trained LLMs acquire a depth-wise spectral gradient in the residual pathway, together with a cumulative low-rank bottleneck visible in Jacobian spectra, suggesting that residual-stream compression is not merely architectural but learned~\cite{fernando2026dynamics}. These papers complement classic mechanistic-interpretability results on induction heads and automated circuit discovery~\cite{olsson2022induction,conmy2023automated} by making the residual stream itself a first-class empirical target.
+\paragraph{Residual-stream geometry and mechanistic interpretability.}
+The residual stream is the shared pathway through which transformer blocks read and write token states~\cite{vaswani2017attention}. Mechanistic-interpretability work has studied circuit-level structure such as induction heads and automated circuit discovery~\cite{olsson2022induction,conmy2023automated}, while more residual-stream-specific work shows that belief-state information and sparse-autoencoder features can persist, split, or reappear across layers~\cite{shai2024belief,lawson2024mlsae}. Sparse feature methods and covariance PCs are therefore complementary views of the same residual space: sparse features aim for interpretable directions, while covariance spectra summarize how token states occupy the ambient space. Unlike these studies, we focus on raw residual covariance across frozen pretrained models and explicitly compare it with normalization-facing sublayer inputs.
 
-\paragraph{Representation geometry, anisotropy, and dimensional diagnostics.}
-Prior work already shows that language representations are anisotropic: dominant common components appear in word embeddings, contextual representations vary in anisotropy across layers, and whitening or component-removal methods can improve sentence representations~\cite{mu2017allbut,ethayarajh2019contextual,li2020sentence,su2021whitening}. Recent work expands this picture in ways directly relevant to residual-stream spectra. Studies of concept geometry in LLMs argue that many categorical and hierarchical concepts admit structured geometric organization, extending the linear-representation perspective beyond simple binary contrasts~\cite{park2024geometry}. Other work finds that token embeddings exhibit both shared global orientation structure and shared local low-dimensional organization across model families, with some geometric alignment persisting into hidden states~\cite{lee2025sharedgeometry}. Layerwise evaluation of hidden representations likewise shows that intermediate layers can outperform final layers on representation-quality metrics, reinforcing the idea that geometric “compression” should not be read as simple information loss~\cite{skean2025layer}. Token-level geometric analyses across depth further report early-to-mid-layer peaks in intrinsic dimension and connect those peaks to next-token prediction loss~\cite{viswanathan2025geometrytokens,ruppik2025lessismore}. At the embedding level, intrinsic-dimension studies also find substantial redundancy and nontrivial training dynamics in token spaces themselves~\cite{kataiwa2025intrinsic}. These results support using label-free spectral summaries such as participation ratio, entropy rank, top-$k$ variance, and coverage thresholds, while also cautioning that the relevant geometric signal may be layer-local, task-dependent, and non-monotonic across depth.
+\paragraph{Representation geometry and normalized views.}
+Language representations are often anisotropic: word and contextual embeddings can contain dominant common components, and whitening or component-removal methods can change downstream representation quality~\cite{mu2017allbut,ethayarajh2019contextual,li2020sentence,su2021whitening}. Effective-rank and participation-ratio diagnostics provide label-free summaries of such spectra~\cite{roy2007effective,garrido2022rankme}. This literature motivates our spectral measurements but also cautions against equating low-rank covariance with low-dimensional computation. Our contribution is to pair raw covariance spectra with normalized views and block-stage measurements, which separates apparent raw residual covariance collapse from computation-facing geometry.
 
-\paragraph{A bridge from covariance PCs to interpretable features.}
-A useful way to connect residual-stream covariance to mechanistic interpretability is to treat them as complementary coarse and fine views of the same representational substrate. Raw covariance spectra summarize how token states occupy the residual space, while sparse feature methods attempt to decompose that same space into more interpretable directions. Recent SAE work has scaled this decomposition substantially, with open suites extracting millions of features from modern open models and demonstrating nontrivial geometric organization among learned latents~\cite{he2024llamascope}. Related work argues that SAE feature spaces exhibit partial universality across different LLMs, suggesting that some geometric regularities are model-family-wide rather than idiosyncratic~\cite{lan2024universal}. Sparse feature circuits then use such features as nodes in causal graphs, moving from descriptive geometry toward mechanism-level explanations~\cite{marks2024sparsefeaturecircuits}. At the same time, layer-matching work shows that interpretable features can often be aligned across depth, which is directly relevant when comparing cross-layer principal directions or stage-specific spectra~\cite{balagansky2024mechanistic}. This feature-based literature sharpens an important interpretive point for this study: low-rank or anisotropic residual covariance does not imply that computation itself is low-dimensional, but it does identify the ambient geometry within which sparse, superposed, and circuit-level features are written and transported.
-
-\paragraph{Mechanistic interpretability after induction heads.}
-Mechanistic-interpretability work continues to broaden the circuit-level context for residual-stream studies. A recent survey synthesizes the field’s objects of study, methods, and evaluation standards, making it easier to situate residual-stream geometry as a complementary descriptive layer rather than a competing paradigm~\cite{rai2024practical}. On induction-like mechanisms, recent papers analyze both semantic induction heads in large models and the training-time subcircuits required for induction-head formation, extending the classic induction-head story toward richer and more causal accounts~\cite{ren2024semantic,singh2024induction}. Circuit discovery has also advanced from earlier task-specific pipelines toward more scalable and position-sensitive methods~\cite{haklay2025positionaware}. Very recent work argues that a single task may decompose into multiple dataset-conditioned circuits, proposing data-driven circuit discovery as an alternative to one-circuit-per-task assumptions~\cite{rai2026dcd}. In this work, these developments support a division of labor: spectral diagnostics can identify where geometry becomes unusually concentrated or reorganized, while circuit methods can investigate which mechanisms inhabit those regimes.
-
-\paragraph{Normalization, RMSNorm, and residual outliers.}
-Normalization work supplies the architectural motivation for comparing raw and normalized states. LayerNorm and normalization placement are already known to affect trainability and stability~\cite{ba2016layer,xiong2020layernorm}, while RMSNorm became especially prominent in modern decoder-only LLMs~\cite{zhang2019rmsnorm}. Recent architectural work suggests that this design choice remains live rather than settled. On one side, very deep 2026 results revisit post-normalization and argue that modified Post-LN residual connections can recover stable depth scaling, indicating that normalization placement is still mechanistically consequential~\cite{chen2026postln}. On another side, recent analysis of attention and residual sinks argues that large residual dimensions and RMSNorm can jointly implement \emph{outlier-driven rescaling}, meaning that extreme coordinates may be functionally useful rather than purely pathological~\cite{qiu2026outlier}. Related anisotropy work similarly treats massive activations as potentially interpretable domain-critical dimensions rather than mere artifacts to remove~\cite{roh2026anisotropy}. These studies give strong contemporary support for explicitly comparing raw residual covariance with the normalized inputs seen by attention and MLP sublayers.
-
-\paragraph{MoE routing, Mixtral, and geometry.}
-Model-family differences remain relevant for interpreting residual geometry. Pythia still provides a controlled dense baseline~\cite{biderman2023pythia}; Qwen2.5 provides useful base/instruction comparisons within a modern dense family~\cite{qwen2024qwen25}; and Mixtral remains a particularly important sparse MoE case with top-2 routing~\cite{jiang2024mixtral}. Recent MoE literature sharpens the interpretive frame around routing measurements. A 2024 survey consolidates MoE design and evaluation choices, while DeepSeekMoE explicitly pursues stronger expert specialization through finer-grained routing and shared experts~\cite{cai2024moesurvey,dai2024deepseekmoe}. However, newer interpretability-oriented work complicates any simple reading of routing statistics. Expert-level analysis suggests MoE experts can be less polysemantic than dense FFNs and interpretable as fine-grained task experts~\cite{herbst2026expert}. By contrast, recent theory and experiments argue that routing similarity is largely explained by hidden-state geometry, so apparent “specialization” need not imply human-legible domain specialization~\cite{wang2026myth}. Crosscoder-based comparisons between dense and MoE models also suggest that MoEs and dense models organize features differently even at matched active-parameter budgets~\cite{chaudhari2026crosscoders}. Together, these papers reinforce the value of measuring Mixtral routing entropy and load statistics alongside residual-stream geometry: router behavior is informative, but it should be interpreted as one view on the underlying representation geometry rather than as a direct semantic decomposition.
+\paragraph{Normalization and model-family controls.}
+Normalization placement affects transformer optimization and the geometry seen by sublayers~\cite{ba2016layer,xiong2020layernorm}, and RMSNorm is now common in decoder-only LLMs~\cite{zhang2019rmsnorm}. This makes Qwen2.5 and Mixtral useful targets for comparing raw residual states with RMSNorm-normalized inputs, while GPT-2 and Pythia provide dense LayerNorm-based contrast cases~\cite{radford2019language,biderman2023pythia,qwen2024qwen25,jiang2024mixtral}. Mixtral also motivates aggregate routing checks because MoE routing behavior need not directly correspond to human-interpretable expert specialization~\cite{cai2024moesurvey,wang2026myth}. We therefore report router load and entropy alongside residual-stream spectra, but interpret them only as aggregate controls rather than semantic expert labels.
 
 \section{Experimental Methodology}
 
@@ -126,32 +125,32 @@ Figure~\ref{fig:pipeline} summarizes the full measurement pipeline, from WikiTex
 
 \subsection{Models}
 
-We evaluate a suite of pretrained causal language models chosen to span model scale, architecture family, instruction tuning, and mixture-of-experts (MoE) routing behavior. Table~\ref{tab:model_suite} summarizes the models and their role in the analysis.
+We evaluate GPT-2~\cite{radford2019language}, Pythia~\cite{biderman2023pythia}, Qwen2.5~\cite{qwen2024qwen25}, and Mixtral-8x7B~\cite{jiang2024mixtral}. The suite spans model scale, architecture family, instruction tuning, and mixture-of-experts (MoE) routing behavior. Table~\ref{tab:model_suite} summarizes the models and their role in the analysis.
 
 \begin{table}[htbp]
 \centering
 \caption{Model suite used in the residual-geometry analysis.}
 \label{tab:model_suite}
-\footnotesize
-\begin{tabular}{p{0.36\columnwidth} p{0.54\columnwidth}}
+\scriptsize
+\begin{tabular}{p{0.22\textwidth} p{0.13\textwidth} p{0.24\textwidth} p{0.28\textwidth}}
 \toprule
-Model & Role \\
+Model & Size & Architecture & Role \\
 \midrule
-GPT-2 small        & Small dense baseline \\
-GPT-2 medium       & Same-family scale comparison \\
-Pythia-1.4B        & Intermediate dense baseline \\
-Qwen2.5-7B         & Modern dense base model \\
-Qwen2.5-7B-Instruct  & Matched instruction-tuned 7B model \\
-Qwen2.5-14B        & Larger dense base model \\
-Qwen2.5-14B-Instruct & Matched instruction-tuned 14B model \\
-Mixtral-8x7B       & Sparse mixture-of-experts model \\
+GPT-2 small        & 124M & Dense, LayerNorm & Small dense baseline \\
+GPT-2 medium       & 355M & Dense, LayerNorm & Same-family scale comparison \\
+Pythia-1.4B        & 1.4B & Dense, LayerNorm & Intermediate dense baseline \\
+Qwen2.5-7B         & 7B & Dense, RMSNorm & Modern dense base model \\
+Qwen2.5-7B-Instruct  & 7B & Dense, RMSNorm & Matched instruction-tuned 7B model \\
+Qwen2.5-14B        & 14B & Dense, RMSNorm & Larger dense base model \\
+Qwen2.5-14B-Instruct & 14B & Dense, RMSNorm & Matched instruction-tuned 14B model \\
+Mixtral-8x7B       & 8x7B & Sparse MoE, RMSNorm & Sparse MoE comparison \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{Dataset and Tokenization}
 
-All models are evaluated on the Salesforce WikiText-103 validation split. Each model uses its native tokenizer, with tokenizer-added special tokens disabled. While the same raw text source is used across all models, token sequences differ due to tokenizer-specific segmentation. The main residual-stream sweep uses 512-token contiguous chunks, model-specific token budgets, and the observed token counts shown in Table~\ref{tab:sampling_protocol}. Forward passes run on CUDA with bfloat16 model activations where supported; covariance statistics are accumulated in float32.
+All models are evaluated on the Salesforce WikiText-103 validation split~\cite{merity2016pointer}. Each model uses its native tokenizer, with tokenizer-added special tokens disabled. Because tokenization differs across model families, cross-model comparisons should be interpreted at the level of model-specific token representations rather than identical token sequences. The main residual-stream sweep uses contiguous, unpadded 512-token chunks, so no padding tokens are included in covariance estimates. Token budgets differ because of memory and compute constraints for larger models; all covariance estimates are computed from the full observed token set for each model, and comparisons are interpreted as protocol-level measurements rather than exact sample-size-controlled estimates. Forward passes run on CUDA with bfloat16 model activations where supported; covariance statistics are accumulated in float32. Table~\ref{tab:sampling_protocol} reports the exact sampling protocol.
 
 \begin{table}[htbp]
 \centering
@@ -160,7 +159,7 @@ All models are evaluated on the Salesforce WikiText-103 validation split. Each m
 \scriptsize
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
-Model & Budget & Observed & Chunks & Batch \\
+Model & Token budget & Observed tokens & 512-token chunks & Batch \\
 \midrule
 GPT-2 small & 300k & 242176 & 473 & 8 \\
 GPT-2 medium & 300k & 242176 & 473 & 4 \\
@@ -176,7 +175,7 @@ Mixtral-8x7B & 75k & 74752 & 146 & 1 \\
 
 \subsection{Residual-Stream Geometry Analysis}
 
-For each model, we capture the residual stream entering every transformer block. Let
+For each model, we capture the residual stream entering every transformer block. Each token position across all chunks is treated as one sample. Let
 \begin{equation}
 X_l \in \mathbb{R}^{n \times d}
 \end{equation}
@@ -190,6 +189,7 @@ where $\mu_l$ is the token-wise mean activation vector, and the empirical covari
 \begin{equation}
 C_l = \frac{1}{n-1}\tilde{X}_l^\top \tilde{X}_l.
 \end{equation}
+Centering removes the token-wise mean activation so that the spectrum reflects variance around the empirical mean rather than the mean vector itself.
 
 We eigendecompose $C_l$ to obtain the covariance spectrum
 \begin{equation}
@@ -198,8 +198,9 @@ We eigendecompose $C_l$ to obtain the covariance spectrum
 To avoid storing all activations, covariance statistics are accumulated online during dataset traversal. 
 
 \subsubsection{Geometry Metrics}
+\label{sec:geometry_metrics}
 
-The primary effective-dimensionality measure is the participation-ratio dimension,
+We use standard spectral effective-dimensionality diagnostics, including participation-ratio dimension and entropy effective rank~\cite{roy2007effective,garrido2022rankme}. The primary effective-dimensionality measure is
 \begin{equation}
 D_{\mathrm{PR}} = \frac{\left(\sum_i \lambda_i\right)^2}{\sum_i \lambda_i^2},
 \end{equation}
@@ -220,6 +221,7 @@ To characterize spectral concentration, we record:
 \item $k_{90}$: number of principal components explaining 90\% of variance,
 \item $k_{95}$: number of principal components explaining 95\% of variance.
 \end{itemize}
+$k_{90}$ is the smallest $k$ such that $\sum_{i=1}^{k}\lambda_i / \sum_j \lambda_j \geq 0.90$, and $k_{95}$ is defined analogously. We report several spectral summaries because a single scalar effective-rank measure can obscure whether low dimension comes from one dominant component or from a broader low-rank subspace. We use \emph{near-rank-1 covariance} as an operational label when the top principal component explains at least $99\%$ of centered variance and $k_{90}\leq 1$; this is not a claim that the model's computation is mathematically rank-1.
 
 Finally, we compute feature-subspace novelty between consecutive layers using the leading $k=32$ principal directions. If $V_l,V_{l+1}\in\mathbb{R}^{d\times k}$ are the two orthonormal bases and $\sigma_i$ are the singular values of $V_l^\top V_{l+1}$, novelty is
 \begin{equation}
@@ -229,7 +231,7 @@ This is zero for identical subspaces and increases as the leading subspaces rota
 
 \subsection{Diagnostic Analyses}
 
-To further characterize residual-stream geometry, we perform targeted diagnostics on selected layers. Activations are captured at multiple stages within a transformer block. Figure~\ref{fig:block_stage_pipeline} illustrates these capture points, separating the raw residual input, normalized inputs, attention output, MLP output, and block output so that later diagnostics can compare where concentration is lower or higher across stages.
+To further characterize residual-stream geometry, we perform targeted diagnostics on selected layers. Activations are captured at multiple stages within a transformer block. Figure~\ref{fig:block_stage_pipeline} illustrates these capture points, separating the stored raw residual state from the normalized states consumed by sublayers and from the outputs written back into the residual pathway.
 
 \begin{figure*}[t]
 \centering
@@ -296,7 +298,7 @@ To further characterize residual-stream geometry, we perform targeted diagnostic
 \end{tikzpicture}
 }
 \caption{
-Block-stage diagnostic pipeline. Activations are collected at the residual input, RMSNorm-normalized input, attention output, post-attention normalization, MLP output, and final block output. The same spectral metrics are computed at each stage to compare how low-dimensional residual geometry varies across the block.
+Block-stage diagnostic pipeline. Activations are collected at the residual input, RMSNorm-normalized input, attention output, post-attention normalization, MLP output, and final block output. The same spectral metrics are computed at each stage to compare how low-dimensional raw residual covariance varies across the block.
 }
 \label{fig:block_stage_pipeline}
 \end{figure*}
@@ -320,7 +322,7 @@ Normalization ablations
   & Test robustness to normalization
   & Raw, $L_2$, RMS, standardized, $-\mathrm{PC}_1$, $-\mathrm{PC}_5$ \\
 \addlinespace
-RMSNorm stage cycle
+Blockwise top-PC tracking
   & Track a fixed raw top-PC direction through blocks
   & Variance and variance-share along top PC \\
 \addlinespace
@@ -360,23 +362,23 @@ $-\mathrm{PC}_5$ & Remove leading five principal components \\
 
 These ablations distinguish concentration arising from global scale or dominant common directions from concentration that persists under normalization.
 
-\subsubsection{RMSNorm-Cycle Diagnostic}
+\subsubsection{Blockwise Top-PC Tracking Under RMSNorm}
 
-For RMSNorm-based models, we compute the top principal direction of the raw block input and track its variance contribution throughout the block. We additionally compare RMSNorm-associated compression along this direction against randomly sampled control directions. We use ``cycle'' only as a descriptive shorthand for following the same direction across normalization, attention, MLP, and residual-addition stages; the diagnostic is observational and does not intervene on activations.
+For RMSNorm-based models~\cite{zhang2019rmsnorm}, we compute the top principal direction of the raw block input and track its variance contribution throughout the block. We additionally compare RMSNorm-associated compression along this direction against randomly sampled control directions. The diagnostic follows the same direction across normalization, attention, MLP, and residual-addition stages; it is observational and does not intervene on activations.
 
 \subsubsection{Mixture-of-Experts Routing}
 
-For Mixtral-8x7B, we additionally collect aggregate routing statistics from MoE layers, including expert load, router entropy, normalized entropy, and load imbalance. These measurements allow residual-stream geometry to be compared against expert-routing behavior and assess whether geometric concentration covaries with simple routing imbalance.
+For Mixtral-8x7B~\cite{jiang2024mixtral}, we additionally collect aggregate routing statistics from MoE layers, including expert load, router entropy, normalized entropy, and load imbalance. These statistics are used only as aggregate routing diagnostics and are not interpreted as direct evidence of human-interpretable expert specialization. They allow residual-stream geometry to be compared against expert-routing behavior and assess whether geometric concentration covaries with simple routing imbalance.
 
 \section{Results}
 
 \subsection{Depth Dependence of Residual Effective Dimension}
 
-Residual-stream effective dimensionality varies strongly with depth. The lowest-dimensional regions appear early or in the early-middle portion of the network, not only at the final layer. The typical profile is an initially broader residual state, an early contraction, a lower-dimensional middle regime, and partial re-expansion near the output layers. Table~\ref{tab:rank_hotspots} reports the minimum normalized participation-ratio dimension and associated concentration statistics for each model.
+Residual-stream effective dimensionality varies strongly with depth. The central depth-wise pattern is contraction followed by re-expansion, rather than monotonic collapse. The lowest-dimensional regions appear early or in the early-middle portion of the network, not only at the final layer. Table~\ref{tab:rank_hotspots} reports the minimum normalized participation-ratio dimension and associated concentration statistics for each model.
 
 \begin{table}[htbp]
 \centering
-\caption{Minimum normalized participation-ratio dimension across models.}
+\caption{Minimum normalized participation-ratio dimension across models. $L_{\min}$ denotes the layer with minimum $D_{\mathrm{PR}}/d$. Top-32 is the cumulative variance share explained by the leading 32 principal components.}
 \label{tab:rank_hotspots}
 \begingroup
 \setlength{\tabcolsep}{2pt}
@@ -398,7 +400,7 @@ Pythia-1.4B          & 5 & 0.217 & 0.000894 & 353 & 0.805600 \\
 \endgroup
 \end{table}
 
-Effective dimension does not decrease monotonically across depth. For Qwen2.5-14B Base, the final normalized effective dimension is $44.75\times$ larger than its minimum; for Qwen2.5-14B Instruct, the ratio is $37.78\times$; and for Mixtral-8x7B, it is $37.12\times$. These observations suggest that low effective dimension is localized in depth and followed by re-expansion. This matters because a small minimum alone is not enough to identify a near-rank-1 regime: Pythia has a low-dimensional hotspot, but its $k_{90}=353$ indicates a broader subspace rather than a single top-PC-dominated direction. Figure~\ref{fig:depth_summary} summarizes the full depth profiles, near-rank-1 intervals, and model-level statistics across the suite: Figure~\ref{fig:depth} shows the layerwise contraction and re-expansion, while Figure~\ref{fig:norm} compares model-level averages and subspace novelty.
+Effective dimension does not decrease monotonically across depth. For Qwen2.5-14B Base, the final normalized effective dimension is $44.75\times$ larger than its minimum; for Qwen2.5-14B Instruct, the ratio is $37.78\times$; and for Mixtral-8x7B, it is $37.12\times$. Thus, the lowest-dimensional layer is not representative of the final representation state. This matters because a small minimum alone is not enough to identify a near-rank-1 covariance regime: Pythia has a low-dimensional hotspot, but its $k_{90}=353$ indicates a broader subspace rather than a single top-PC-dominated direction. Figure~\ref{fig:depth_summary} summarizes the full depth profiles, near-rank-1 intervals, and model-level statistics across the suite: Figure~\ref{fig:depth} shows the layerwise contraction and re-expansion, while Figure~\ref{fig:norm} compares model-level averages and subspace novelty.
 
 \begin{figure}[h]
 \centering
@@ -424,57 +426,59 @@ Effective dimension does not decrease monotonically across depth. For Qwen2.5-14
 
 \subsection{Sustained Low-Dimensional Regimes in Qwen and Mixtral}
 
-Qwen2.5 and Mixtral exhibit the strongest low-dimensional regimes. We call a raw residual layer near-rank-1 when its top principal component explains at least $99\%$ of centered variance and $k_{90}\leq 1$. With this definition, Qwen2.5 and Mixtral contain consecutive near-rank-1 plateaus, whereas GPT-2 and Pythia do not. Table~\ref{tab:rank1_alignment} lists the layers satisfying this criterion and the representative cross-layer alignment summaries.
+Under this protocol, Qwen2.5 and Mixtral exhibit the strongest low-dimensional raw residual covariance regimes. Using the operational near-rank-1 covariance criterion from Section~\ref{sec:geometry_metrics}, Qwen2.5 and Mixtral contain consecutive near-rank-1 plateaus, whereas GPT-2 and Pythia do not. This criterion describes covariance concentration, not a claim that the model's computation is rank-1. Table~\ref{tab:rank1_alignment} lists the layers satisfying this criterion and the representative cross-layer alignment summaries.
 
 \begin{table}[htbp]
 \centering
-\caption{Near-rank-1 intervals and representative raw top-PC alignment patterns.}
+\caption{Near-rank-1 intervals and sampled raw top-PC alignment. Cosines are absolute values over sampled plateau-layer pairs.}
 \label{tab:rank1_alignment}
 \begingroup
-\setlength{\tabcolsep}{3pt}
-\small
-\begin{tabular}{p{0.23\textwidth} p{0.17\textwidth} c p{0.25\textwidth} p{0.16\textwidth}}
+\setlength{\tabcolsep}{2pt}
+\scriptsize
+\begin{tabular}{p{0.21\textwidth} p{0.14\textwidth} c p{0.22\textwidth} ccc}
 \toprule
-Model & Near-rank-1 layers & Count & Sampled alignment layers & Alignment pattern \\
+Model & Near-rank-1 layers & Count & Plateau sampled layers & Min & Mean & Max \\
 \midrule
-Qwen2.5-14B Base     & 5--25 & 21 & L05, L10, L20, L30, L40 & mostly 0.999+ \\
-Qwen2.5-14B Inst.    & 5--25 & 21 & L05, L10, L20, L30, L40 & mostly 0.999+ \\
-Qwen2.5-7B Inst.     & 4--18 & 15 & not separately sampled & -- \\
-Qwen2.5-7B Base      & 4--17 & 14 & L04, L05, L10, L16, L20 & 0.997--0.999+ \\
-Mixtral-8x7B         & 2--10 & 9  & L02, L03, L04, L05, L10, L20 & mostly 0.999+ \\
-GPT-2 Small          & none  & 0  & not sampled & -- \\
-GPT-2 Medium         & none  & 0  & not sampled & -- \\
-Pythia-1.4B          & none  & 0  & not sampled & -- \\
+Qwen2.5-14B Base     & 5--25 & 21 & L05, L10, L20 & 0.999708 & 0.999832 & 0.999925 \\
+Qwen2.5-14B Inst.    & 5--25 & 21 & L05, L10, L20 & 0.999691 & 0.999826 & 0.999927 \\
+Qwen2.5-7B Inst.     & 4--18 & 15 & not sampled & -- & -- & -- \\
+Qwen2.5-7B Base      & 4--17 & 14 & L04, L05, L10, L16 & 0.996757 & 0.998550 & 0.999807 \\
+Mixtral-8x7B         & 2--10 & 9  & L02, L03, L04, L05, L10 & 0.999980 & 0.999992 & 1.000000 \\
+GPT-2 Small          & none  & 0  & -- & -- & -- & -- \\
+GPT-2 Medium         & none  & 0  & -- & -- & -- & -- \\
+Pythia-1.4B          & none  & 0  & -- & -- & -- & -- \\
 \bottomrule
 \end{tabular}
 \endgroup
 \end{table}
 
-The Qwen2.5-14B variants satisfy the near-rank-1 condition across 21 consecutive layers. In contrast, Pythia's minimum has $k_{90}=353$, indicating a broader low-dimensional subspace rather than the same top-PC-dominated regime.
+The Qwen2.5-14B variants satisfy the near-rank-1 covariance condition across 21 consecutive layers. The sustained near-rank-1 plateaus appear in the measured RMSNorm-based Qwen2.5 and Mixtral models, but not in the evaluated GPT-2 or Pythia baselines. In contrast, Pythia's minimum has $k_{90}=353$, indicating a broader low-dimensional subspace rather than the same top-PC-dominated regime.
 
 \subsection{Cross-Layer Alignment of Dominant Principal Components}
 
-Cross-layer alignment analysis tests whether near-rank-1 layers share a common leading direction. In Qwen2.5-14B Base and Instruct, sampled low-dimensional and middle layers have top-PC cosine similarities near or above $0.999$ for many non-adjacent pairs. Qwen2.5-7B shows the same pattern across layers 4, 5, 10, 16, and 20, and Mixtral shows near-perfect alignment across sampled layers 2 through 20. The alignment columns in Table~\ref{tab:rank1_alignment} give representative sampled alignment patterns.
+Cross-layer alignment analysis tests whether near-rank-1 covariance layers share a common leading direction. In Qwen2.5-14B Base and Instruct, sampled plateau-layer top-PC cosine means are $0.999832$ and $0.999826$, respectively. Qwen2.5-7B Base has mean sampled plateau alignment $0.998550$, and Mixtral has mean sampled plateau alignment $0.999992$. The alignment columns in Table~\ref{tab:rank1_alignment} give the corresponding minimum, mean, and maximum cosines.
 
-The observed cross-layer top-PC alignment suggests a persistent common direction in the raw residual stream.
+The observed cross-layer top-PC alignment suggests a persistent common direction in the raw residual stream. This alignment indicates persistence of the dominant covariance direction, but does not by itself identify the semantic or causal role of that direction.
 
 \subsection{Comparison of Raw and Normalized Residual Geometry}
 
-Raw near-rank-1 covariance does not necessarily imply rank-1 computation. When token-wise $L_2$ normalization, token-wise RMS normalization, or RMSNorm-normalized sublayer inputs are examined, the effective dimension increases substantially. Figure~\ref{fig:normalization_summary} summarizes the raw, normalized, and PC-removal comparisons across models.
+Raw near-rank-1 covariance does not necessarily imply rank-1 computation. Therefore, we next ask whether the low-dimensional raw residual state remains low-dimensional under the normalized views that sublayers actually consume. When token-wise $L_2$ normalization, token-wise RMS normalization, or RMSNorm-normalized sublayer inputs are examined, the effective dimension increases substantially. The PC-removal views test whether the apparent low dimensionality is dominated by one or a few common directions. Figure~\ref{fig:normalization_summary} summarizes the raw, normalized, and PC-removal comparisons across models.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.98\textwidth]{data/figures/normalization_ablation_summary.pdf}
-\caption{Normalization-ablation summary across models and variants. Raw Qwen2.5 and Mixtral residual streams have very low effective dimension and near-unit top-1 share, but token-wise normalization and PC removal recover higher-dimensional views. Pythia provides a contrast case without the same sustained low-dimensional raw regime.}
+\caption{Normalization-ablation summary across models and variants. Raw Qwen2.5 and Mixtral residual streams have very low effective dimension and near-unit top-1 share, but token-wise normalization and PC removal produce higher-dimensional covariance spectra. Pythia provides a contrast case without the same sustained low-dimensional raw regime.}
 \label{fig:normalization_summary}
 \end{figure}
 
-RMSNorm directional compression measures variance reduction along the leading raw component. For a raw activation $h$ and its raw top principal component $v$, we compute
+Across sampled Qwen2.5-14B plateau layers, median $D_{\mathrm{PR}}/d$ increases from $1.99{\times}10^{-4}$ in the raw view to $2.48{\times}10^{-2}$ after RMS normalization, while median top-1 share decreases from $0.9983$ to $0.0661$. Mixtral shows the same qualitative shift: median raw $D_{\mathrm{PR}}/d$ is $2.44{\times}10^{-4}$ with median top-1 share $0.9994$, whereas RMS normalization gives median $D_{\mathrm{PR}}/d=3.40{\times}10^{-2}$ and median top-1 share $0.0418$.
+
+RMSNorm directional compression measures variance reduction along the leading raw component. Values below one indicate that RMSNorm reduces variance along the tested direction. For a raw activation $h$ and its raw top principal component $v$, we compute
 \begin{equation}
 \rho_v = \frac{\operatorname{Var}(\operatorname{RMSNorm}(h)v)}
 {\operatorname{Var}(hv)}
 \end{equation}
-and compare it against compression along random directions. Table~\ref{tab:rmsnorm_compression} reports the measured top-PC and random-direction compression ratios.
+and compare it against compression along random directions. Random directions control for the overall scale change induced by RMSNorm. Table~\ref{tab:rmsnorm_compression} reports the measured top-PC and random-direction compression ratios.
 
 \begin{table}[htbp]
 \centering
@@ -494,11 +498,11 @@ Mixtral-8x7B         & 2 & $6.82{\times}10^{-6}$ & $4.78$                & $1.43
 \end{tabular}
 \end{table}
 
-The top-PC direction is attenuated by orders of magnitude more than typical random directions. Specificity is the top-PC compression ratio divided by the random-direction mean; values far below one indicate that the leading raw direction is affected much more strongly than typical random directions under this diagnostic.
+The top-PC direction is attenuated by orders of magnitude more than typical random directions. Specificity is the top-PC compression ratio divided by the random-direction mean; smaller specificity values indicate more selective attenuation of the top-PC direction. In Mixtral, the random-direction mean is greater than one, showing that RMSNorm can increase variance along some directions while still sharply decreasing variance along the raw top-PC direction.
 
 \subsection{Block-Stage Evolution Under RMSNorm}
 
-Stage-wise measurements reveal a consistent pattern across block stages. The raw residual stream begins with a dominant direction; after RMSNorm, that direction accounts for much less variance; attention generally keeps the variance share low; and MLP/block outputs are associated with a high variance share again in the raw residual pathway. Figure~\ref{fig:rmsnorm_mechanism} summarizes this diagnostic: Figure~\ref{fig:compression} compares top-PC compression against random-direction controls, while Figure~\ref{fig:variance} tracks the same raw-input direction across block stages. Table~\ref{tab:rmsnorm_cycle} reports the corresponding variance shares for sampled layers.
+Stage-wise measurements reveal a consistent pattern across block stages. The dominant direction is large in the raw residual stream, nearly absent as a variance component after RMSNorm, and large again after residual-writing stages. Figure~\ref{fig:rmsnorm_mechanism} summarizes this diagnostic: Figure~\ref{fig:compression} compares top-PC compression against random-direction controls, while Figure~\ref{fig:variance} tracks the same raw-input direction across block stages. Table~\ref{tab:rmsnorm_cycle} reports the corresponding variance shares for sampled layers.
 
 \begin{figure}[h]
 \centering
@@ -540,7 +544,7 @@ Mixtral-8x7B L10 & 0.9813 & 0.000438 & 0.0684 & 0.0975 & 0.9755 \\
 \end{tabular}
 \end{table}
 
-In these sampled layers, the raw-input top-PC direction explains most raw input variance. After RMSNorm, the same direction explains little of the normalized variance. By the block output, its variance share is again high.
+In these sampled layers, the raw-input top-PC direction explains most raw input variance. After RMSNorm, the same direction explains little of the normalized variance. By the block output, its variance share is again high. These measurements do not identify a complete causal mechanism; they localize where the variance share is low or high under this observational diagnostic.
 
 \subsection{Block-Stage Localization of Low-Dimensional Onset}
 
@@ -573,34 +577,42 @@ Capture & $D_{\mathrm{PR}}/d$ & Top-1 & $k_{90}$ \\
 \endgroup
 \end{table}
 
-These measurements localize the emergence of the leading component to MLP and block outputs. They do not, by themselves, identify a complete causal mechanism. Weight-space diagnostics involving $W_{\mathrm{down}}$ are mixed: Qwen2.5-7B shows high alignment after onset, Qwen2.5-14B shows weaker alignment at onset and moderate alignment later, and Pythia can show high alignment without developing a Qwen-like plateau.
+These measurements localize the emergence of the leading component to MLP and block outputs, while attention outputs and normalized inputs remain comparatively high-dimensional at the onset layers.
 
-\subsection{Controls and Scope}
+\subsection{Controls, Contrast Cases, and Metric Agreement}
 
-Under this protocol, instruction-tuned and base Qwen2.5 pairs have nearly identical measured geometry: the mean absolute $D_{\mathrm{PR}}/d$ difference is $9.92{\times}10^{-5}$ for the 7B pair and $4.65{\times}10^{-5}$ for the 14B pair, with the same layer-5 hotspot in both pairs. This is consistent with the measured middle-layer raw residual geometry being shared between each base model and its instruction-tuned counterpart.
+The main spectral metrics agree directionally. Across layers and models, $D_{\mathrm{PR}}/d$ correlates with entropy effective rank at $0.967$, with top-1 variance share at $-0.745$, and with top-32 variance share at $-0.764$. This agreement reduces the likelihood that the observations depend on a single dimensionality measure.
+
+Under this protocol, instruction-tuned and base Qwen2.5 pairs have nearly identical measured geometry: the mean absolute $D_{\mathrm{PR}}/d$ difference is $9.92{\times}10^{-5}$ for the 7B pair and $4.65{\times}10^{-5}$ for the 14B pair, with the same layer-5 hotspot in both pairs. This is consistent with the measured middle-layer raw residual covariance being shared between each base model and its instruction-tuned counterpart.
 
 Mixtral provides a sparse MoE control. It exhibits a strong low-dimensional raw residual regime, but its aggregate router statistics do not show a simple expert-load concentration: mean normalized router entropy is $0.995$, minimum normalized router entropy is $0.975$, mean load imbalance is $1.191$, and maximum load imbalance is $1.418$. Correlations between residual geometry and router statistics also do not by themselves account for the phenomenon: $D_{\mathrm{PR}}/d$ correlates with normalized router entropy at $-0.261$ and with load imbalance at $0.580$, while top-32 variance share correlates with normalized router entropy at $-0.037$.
-
-Finally, the main spectral metrics agree directionally. Across layers and models, $D_{\mathrm{PR}}/d$ correlates with entropy effective rank at $0.967$, with top-1 variance share at $-0.745$, and with top-32 variance share at $-0.764$. This agreement reduces the likelihood that the observations depend on a single dimensionality measure.
 
 The phenomenon is not observed uniformly across the evaluated models. GPT-2 Small and GPT-2 Medium have low-dimensional hotspots but no sustained near-rank-1 plateau. Pythia-1.4B has the highest mean normalized effective dimension among the evaluated models ($0.012551$) and the highest mean feature-subspace novelty ($0.409332$), and its hotspot remains qualitatively distinct from Qwen2.5 and Mixtral. The sustained near-rank-1 plateaus are specific to the measured RMSNorm-based architectures, especially Qwen2.5 and Mixtral; GPT-2 and Pythia serve as contrast cases.
 
 \section{Discussion}
-The main implication is that raw residual-stream anisotropy can coexist with higher-dimensional normalized sublayer inputs. The raw residual stream can look nearly rank-1 under covariance analysis, yet the normalized inputs to attention and MLP modules can remain high-dimensional.
+The central finding is a separation between raw residual storage geometry and normalized computation-facing geometry. In Qwen2.5 and Mixtral, raw residual covariance can be dominated by a single highly aligned direction across many middle layers, yet the normalized inputs consumed by attention and MLP sublayers remain substantially higher-dimensional. The same model state can therefore look low-dimensional as a stored residual vector while presenting richer geometry to the next computation step.
 
 Covariance rank and computational rank describe different aspects of representation structure. Covariance rank summarizes how variance is distributed across raw residual vectors in a token sample. Computational rank would require a statement about the effective degrees of freedom used by downstream sublayers or by the model's input-output behavior. A model can therefore carry a large common-mode direction in the raw residual stream while the state consumed by attention and MLP sublayers remains substantially higher-dimensional.
 
-RMSNorm complicates the interpretation of residual spectra because the normalized state seen by the next sublayer differs from the raw residual stream. In the measured RMSNorm layers, the leading raw component has much lower variance share after normalization and can later have high variance share again at MLP or block outputs. This pattern is consistent with selective attenuation of the top-PC direction under this diagnostic, and it suggests that future studies of residual geometry should report normalized states alongside raw residual spectra.
+For mechanistic interpretability, spectral outliers should be treated as hypotheses rather than mechanisms. A leading principal component may reflect a storage convention, a mostly inert common-mode direction, or a functional direction used by later computation; the present measurements do not distinguish those cases by themselves. Reporting both raw and normalized spectra helps separate storage geometry from computation-facing geometry and reduces the risk of describing a model as representationally collapsed when the relevant sublayer inputs remain high-dimensional.
 
-For interpretability studies, raw residual covariance should be treated as one view of the representation rather than a complete account of computation. A variance-dominant component may be functionally important, mostly inert, or partly removed by normalization before it reaches the next sublayer. Reporting both raw and normalized spectra would help separate storage geometry from computation-facing geometry and reduce the risk of describing a model as representationally collapsed when the relevant sublayer inputs remain high-dimensional.
+RMSNorm complicates residual-spectrum interpretation because pre-normalized transformer blocks use the raw residual stream both as a storage pathway and as the source from which normalized sublayer inputs are computed. In the measured RMSNorm layers, the leading raw component has much lower variance share after normalization and can later have high variance share again at MLP or block outputs. This pattern is consistent with selective attenuation of the top-PC direction under this diagnostic, but it does not by itself show why later block stages re-express high variance along that direction.
+
+Weight-space diagnostics involving the MLP down-projection ($W_{\mathrm{down}}$) are mixed and therefore do not provide a single explanation for the plateau. Qwen2.5-7B shows high alignment after the onset of the low-dimensional regime, Qwen2.5-14B is weaker at onset and only moderate later, and Pythia can show high alignment without a Qwen-like plateau. We interpret these measurements as suggestive architecture-level correlates, not as evidence that the down-projection alone causes the observed residual geometry.
 
 The unresolved question is whether the leading raw component is functionally load-bearing or mostly inert common-mode bookkeeping. The most direct next experiment is causal: project away the top principal direction at selected layers and measure next-token loss, logit KL divergence, and top-token agreement against random-direction controls.
 
 \section{Limitations}
-The study uses a fixed frozen-evaluation protocol and a fixed validation-text sample. The reported spectra describe the measured setting rather than all possible prompts, datasets, or decoding regimes. The analysis also emphasizes covariance geometry and does not by itself establish a causal role for any individual direction. The block-localization results associate the onset with MLP/block outputs, but they do not fully explain why the variance share of the leading component becomes high again at those stages.
+The study uses WikiText-103 validation text, a fixed frozen-evaluation protocol, and a limited model suite. Models are evaluated with their native tokenizers and unequal token budgets, so the results should be interpreted as protocol-level measurements rather than universal statements about all prompts, datasets, tokenizations, or scales. GPT-2, Pythia, Qwen2.5, and Mixtral provide useful contrasts, but they do not exhaust the design space of transformer architectures.
+
+The analysis is descriptive rather than causal. Covariance spectra, compression ratios, block-stage measurements, and routing summaries identify where a variance-dominant direction appears or is attenuated, but they do not establish that the direction is necessary for prediction. We do not perform activation patching, direction removal during inference, loss measurements, or logit-divergence tests in this work.
+
+Principal components are also not semantic objects by default. A top-PC direction may combine many features, reflect a common-mode offset, or encode information in a form that is difficult to interpret from covariance alone. The block-localization measurements associate the onset with MLP and block outputs, but they do not explain why those stages produce high variance along the leading direction. Weight-level analysis, causal interventions, and training-dynamics studies are needed to determine whether the observed geometry is a mechanism, a byproduct, or a mixture of both.
 
 \section{Conclusion}
-Qwen2.5 and Mixtral exhibit sustained low-dimensional raw residual regimes with cross-layer-aligned leading principal directions under a fixed frozen-evaluation protocol. Normalization ablations and block-stage diagnostics show that this raw covariance structure differs from normalized sublayer inputs, where the top-PC direction contributes little variance. MLP and block-output measurements show high variance share along that direction again in the raw residual pathway, motivating future causal intervention tests. These findings highlight the importance of distinguishing residual covariance structure from the geometry of normalized computational states.
+We study residual-stream geometry in pretrained language models using frozen activations, covariance spectra, and block-stage diagnostics. The main empirical pattern is that Qwen2.5 and Mixtral exhibit sustained low-dimensional raw residual covariance regimes with cross-layer-aligned leading principal directions, while GPT-2 and Pythia provide contrast cases without the same sustained plateau. However, the low-dimensional raw spectrum is not the whole computational story. RMSNorm-normalized sublayer inputs remain much higher-dimensional, and the top raw direction contributes little variance immediately after normalization even when it dominates the stored residual stream again at later block stages.
+
+These results support a narrower interpretation of residual-stream anisotropy. A dominant raw covariance direction is an important diagnostic signal, but it does not by itself imply that the model's computation has collapsed to one dimension. The next step is causal: remove or perturb the leading direction and measure effects on loss, logits, and token predictions. Residual-stream spectra are therefore valuable diagnostics, but they should be interpreted alongside normalization-facing states before drawing conclusions about computational dimensionality.
 
 \bibliographystyle{unsrt}
 \bibliography{references}

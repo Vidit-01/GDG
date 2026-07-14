@@ -2,9 +2,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from residual_geometry import analyze_model
-from residual_geometry.smoke import TinyTransformer, make_batches
-
+from representation_geometry import analyze_model
+from representation_geometry.smoke import TinyTransformer, make_batches
 
 model = TinyTransformer()
 dataloader = make_batches(num_batches=3, batch_size=2, seq_len=6)

@@ -1,14 +1,14 @@
 # Fdb version 4
-["bibtex template"] 1782117997.91665 "template.aux" "template.bbl" "template" 1782118226.34016 0
-  "./references.bib" 1782117023 18437 96db593160b83b8c9161a3faaed3d64d ""
+["bibtex template"] 1782284848.42906 "template.aux" "template.bbl" "template" 1783230324.92394 0
+  "./references.bib" 1782284671 19575 0ef0daf1a2d2b852dac4fe5d1980193f ""
   "C:/Users/Vidit/AppData/Local/Programs/MiKTeX/bibtex/bst/bibtex/unsrt.bst" 1291864736 18030 1376b4b231b50c66211e47e42eda2875 ""
-  "template.aux" 1782118225 12876 ffe50e51ef9220a5a03b4851482e09e7 "pdflatex"
+  "template.aux" 1783230323 12171 7e2af6ce7730d226d620526701ae820b "pdflatex"
   (generated)
   "template.bbl"
   "template.blg"
   (rewritten before read)
-["pdflatex"] 1782118223.80428 "d:/Vidit31/Papers/gdg/template.tex" "template.pdf" "template" 1782118226.34084 0
-  "C:/Users/Vidit/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1781879397 82507 a9eef8696c92627b87e9975edea03b2a ""
+["pdflatex"] 1783230321.85066 "d:/Vidit31/Papers/gdg/template.tex" "template.pdf" "template" 1783230324.92539 0
+  "C:/Users/Vidit/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1782712990 82507 a9eef8696c92627b87e9975edea03b2a ""
   "C:/Users/Vidit/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/ectt0900.pk" 1782117056 17512 3913820b3acf1f715fc03daf844e1578 ""
   "C:/Users/Vidit/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1778426448 13333487 4e1a6e64f8895eb485518b7536221e5a ""
   "C:/Users/Vidit/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc" 1458473887 4993 80dc9bab7f31fb78a000ccfed0e27cab ""
@@ -197,16 +197,16 @@
   "C:/Users/Vidit/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "C:/Users/Vidit/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
   "arxiv.sty" 1781850664 7490 a96b0cef0e35ec8e90b092792e37a0b7 ""
-  "d:/Vidit31/Papers/gdg/template.tex" 1782118223 42537 0a120a60a7602103d2c70f7bacdbdff0 ""
+  "d:/Vidit31/Papers/gdg/template.tex" 1782284837 42391 6563279dc2378d05da77704563e98c09 ""
   "data/figures/figure_3A_effective_dimension.pdf" 1781880301 20615 d1c72d884b583f55d1c0a847792833ac ""
   "data/figures/figure_3D_model_summary.pdf" 1781880302 20020 b858f8ff10e3c86a41b07c62d81bb1d7 ""
   "data/figures/figure_5A_top_pc_compression.pdf" 1781888197 15658 55a497486d7171cda134ad0df22f6a38 ""
   "data/figures/figure_5B_stage_variance.pdf" 1781888198 16601 f176fdafdff2a3d79e33adec1d5b7940 ""
   "data/figures/normalization_ablation_summary.pdf" 1782051943 37533 f16a6207849c6b38448a5ae456148402 ""
-  "template.aux" 1782118225 12876 ffe50e51ef9220a5a03b4851482e09e7 "pdflatex"
-  "template.bbl" 1782117998 8347 e8ffef6fc4613ad87747af3a02d518f0 "bibtex template"
-  "template.out" 1782118225 4155 4cb6960baeda60f4f4161f580af113da "pdflatex"
-  "template.tex" 1782118223 42537 0a120a60a7602103d2c70f7bacdbdff0 ""
+  "template.aux" 1783230323 12171 7e2af6ce7730d226d620526701ae820b "pdflatex"
+  "template.bbl" 1782284848 4570 a4b0ef513fc09a3ccdb110050440da33 "bibtex template"
+  "template.out" 1783230323 4388 f436cecb8a0b53aea8e20308b23da72e "pdflatex"
+  "template.tex" 1782284837 42391 6563279dc2378d05da77704563e98c09 ""
   (generated)
   "template.aux"
   "template.log"

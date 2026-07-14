@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.5.10)  22 JUN 2026 14:20
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.5.10)  5 JUL 2026 11:15
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -710,81 +710,63 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `cmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [1
-
-
-{C:/Users/Vidit/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/Vidit/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}] [2]
-Underfull \vbox (badness 1701) has occurred while \output is active []
-
- [3]
-LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 217.
+LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 65.
  (C:\Users\Vidit\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
-) [4] [5]
-<data/figures/figure_3A_effective_dimension.pdf, id=240, 467.80566pt x 293.69423pt>
+) [1
+
+
+{C:/Users/Vidit/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/Vidit/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}] [2] [3] [4] [5]
+<data/figures/figure_3A_effective_dimension.pdf, id=213, 467.80566pt x 293.69423pt>
 File: data/figures/figure_3A_effective_dimension.pdf Graphic file (type pdf)
 <use data/figures/figure_3A_effective_dimension.pdf>
-Package pdftex.def Info: data/figures/figure_3A_effective_dimension.pdf  used on input line 408.
+Package pdftex.def Info: data/figures/figure_3A_effective_dimension.pdf  used on input line 410.
 (pdftex.def)             Requested size: 225.48038pt x 141.55869pt.
-<data/figures/figure_3D_model_summary.pdf, id=241, 469.63838pt x 291.93867pt>
+<data/figures/figure_3D_model_summary.pdf, id=214, 469.63838pt x 291.93867pt>
 File: data/figures/figure_3D_model_summary.pdf Graphic file (type pdf)
 <use data/figures/figure_3D_model_summary.pdf>
-Package pdftex.def Info: data/figures/figure_3D_model_summary.pdf  used on input line 415.
+Package pdftex.def Info: data/figures/figure_3D_model_summary.pdf  used on input line 417.
 (pdftex.def)             Requested size: 225.48038pt x 140.1646pt.
-
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-
-Underfull \vbox (badness 2035) has occurred while \output is active []
-
- [6]
-<data/figures/normalization_ablation_summary.pdf, id=251, 788.24585pt x 289.53746pt>
+ [6 <./data/figures/figure_3A_effective_dimension.pdf> <./data/figures/figure_3D_model_summary.pdf>]
+<data/figures/normalization_ablation_summary.pdf, id=255, 788.24585pt x 289.53746pt>
 File: data/figures/normalization_ablation_summary.pdf Graphic file (type pdf)
 <use data/figures/normalization_ablation_summary.pdf>
-Package pdftex.def Info: data/figures/normalization_ablation_summary.pdf  used on input line 467.
+Package pdftex.def Info: data/figures/normalization_ablation_summary.pdf  used on input line 469.
 (pdftex.def)             Requested size: 460.35788pt x 169.1026pt.
-
-Underfull \vbox (badness 1776) has occurred while \output is active []
-
- [7 <./data/figures/figure_3A_effective_dimension.pdf> <./data/figures/figure_3D_model_summary.pdf>]
-<data/figures/figure_5A_top_pc_compression.pdf, id=294, 484.19028pt x 286.71101pt>
+ [7 <./data/figures/normalization_ablation_summary.pdf>]
+<data/figures/figure_5A_top_pc_compression.pdf, id=357, 484.19028pt x 286.71101pt>
 File: data/figures/figure_5A_top_pc_compression.pdf Graphic file (type pdf)
 <use data/figures/figure_5A_top_pc_compression.pdf>
-Package pdftex.def Info: data/figures/figure_5A_top_pc_compression.pdf  used on input line 508.
+Package pdftex.def Info: data/figures/figure_5A_top_pc_compression.pdf  used on input line 512.
 (pdftex.def)             Requested size: 225.48038pt x 133.5161pt.
-<data/figures/figure_5B_stage_variance.pdf, id=295, 470.66524pt x 288.36101pt>
+<data/figures/figure_5B_stage_variance.pdf, id=358, 470.66524pt x 288.36101pt>
 File: data/figures/figure_5B_stage_variance.pdf Graphic file (type pdf)
 <use data/figures/figure_5B_stage_variance.pdf>
-Package pdftex.def Info: data/figures/figure_5B_stage_variance.pdf  used on input line 515.
+Package pdftex.def Info: data/figures/figure_5B_stage_variance.pdf  used on input line 519.
 (pdftex.def)             Requested size: 225.48038pt x 138.1433pt.
+ [8 <./data/figures/figure_5A_top_pc_compression.pdf> <./data/figures/figure_5B_stage_variance.pdf>] [9] (template.bbl
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-[8 <./data/figures/normalization_ablation_summary.pdf>] [9 <./data/figures/figure_5A_top_pc_compression.pdf> <./data/figures/figure_5B_stage_variance.pdf>] (template.bbl [10] [11]) [12] (template.aux)
+ [10]) [11] (template.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
 Package rerunfilecheck Info: File `template.out' has not changed.
-(rerunfilecheck)             Checksum: 4CB6960BAEDA60F4F4161F580AF113DA;4155.
+(rerunfilecheck)             Checksum: F436CECB8A0B53AEA8E20308B23DA72E;4388.
  ) 
 Here is how much of TeX's memory you used:
- 25995 strings out of 467871
- 482700 string characters out of 5418376
- 905322 words of memory out of 5000000
- 54118 multiletter control sequences out of 15000+600000
- 682098 words of font info for 230 fonts, out of 8000000 for 9000
+ 25950 strings out of 467871
+ 481819 string characters out of 5418376
+ 907981 words of memory out of 5000000
+ 54101 multiletter control sequences out of 15000+600000
+ 681556 words of font info for 226 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,12n,94p,1930b,913s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,12n,94p,1048b,913s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\Vidit\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt0900.pk><C:/Users/Vidit/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/Vidit/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/Vidit/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi6.pfb><C:/Users/Vidit/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb><C:/Users/Vidit/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi9.pfb><C:/Users/Vidit/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/Vidit/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr5.pfb><C:/Users/Vidit/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/Vidit/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/Vidit/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr9.pfb><C:/Users/Vidit/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/Vidit/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy6.pfb><C:/Users/Vidit/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/Vidit/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy9.pfb><C:/Users/Vidit/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb><C:/Users/Vidit/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/Vidit/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/Vidit/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on template.pdf (12 pages, 403038 bytes).
+Output written on template.pdf (11 pages, 396659 bytes).
 PDF statistics:
- 550 PDF objects out of 1000 (max. 8388607)
- 103 named destinations out of 1000 (max. 500000)
+ 515 PDF objects out of 1000 (max. 8388607)
+ 81 named destinations out of 1000 (max. 500000)
  50390 words of extra memory for PDF output out of 51595 (max. 10000000)
 
